@@ -1,0 +1,17 @@
+/* Full-viewport canvas even where dvh is unsupported; HUD pinned to the visible viewport.
+   Selectors outrank the inline <style>, which loads after this sheet. */
+html,body{height:100%;overscroll-behavior:none}
+body>canvas{position:fixed;inset:0;width:100%;height:100%}
+body>header,body>footer{position:fixed;touch-action:none}
+
+#viewfinder{position:fixed;left:max(12px,env(safe-area-inset-left));top:170px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none;touch-action:none}
+#viewfinder [hidden]{display:none!important}
+#viewfinder .vf-map{display:block;box-sizing:content-box;width:180px;height:104px;pointer-events:auto;touch-action:none;cursor:pointer;background:#6d8ca4;border:2px solid #273949;border-radius:10px;box-shadow:0 3px #273949,0 6px 9px #16304828}
+#viewfinder .vf-tools{display:flex;gap:6px}
+#viewfinder button{display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;pointer-events:auto;touch-action:manipulation}
+#viewfinder svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#viewfinder .vf-dot{fill:currentColor;stroke:none}
+#viewfinder .vf-toggle[aria-expanded=true]{background:#cceafa}
+/* Highlighted while the view is detached from the player. */
+#viewfinder .vf-home.vf-free{background:#ffca57}
+

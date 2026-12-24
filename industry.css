@@ -1,0 +1,24 @@
+/* Industry menu (industry-ui.js), scoped under #list .in. */
+dialog:has(>#list>.in){width:min(480px,96vw);padding:16px 16px 12px}
+dialog:has(>#list>.in) h2{margin:2px 0 6px}
+#list:has(>.in)>p{margin:0 0 10px;font-size:13px;line-height:1.5;color:#3a5468}
+#list span[class^="in-"]{float:none}
+
+#list .in{display:flex;flex-direction:column;gap:8px}
+#list .in-group{display:flex;flex-direction:column;gap:5px}
+#list .in-h{margin:4px 0 0;padding-bottom:3px;border-bottom:2px solid #273949;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#3f5a6f}
+#list .in button{margin:0;padding:8px 11px;font-size:14px}
+#list .in button small{font-size:12px;margin-top:2px;color:#4b6172}
+#list .in button:focus-visible{outline:3px solid #1f7fc0;outline-offset:2px}
+#list .in .in-row{background:#fff9e9}
+#list .in .in-back{align-self:flex-start;width:auto;min-height:36px;padding:5px 12px;background:#e6eef2}
+
+#list .in-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#list .in-name{display:block;font-size:15px}
+#list .in-flow{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 4px}
+#list .in-step{display:inline-flex;align-items:center;gap:2px;font-size:12px;font-variant-numeric:tabular-nums;color:#4b6172}
+#list .in-arrow{font-weight:700;color:#8aa0ae}
+#list .in-tag{flex:none;padding:1px 8px;border-radius:10px;font-size:12px;line-height:18px;white-space:nowrap;background:#e1edf1;color:#3f5a6f}
+#list .in-built{background:#d7f2e5;color:#2c7a5a}
+#list .in-buy{background:#ffcf5a;color:#273949;box-shadow:0 0 0 2px #273949 inset}
+#list .in-note{margin:2px 0;font-size:13px;line-height:1.45;color:#4b6172}

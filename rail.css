@@ -1,0 +1,239 @@
+/* Railway manager (rail-ui.js). Scoped under .ra; overrides the generic #list button rules. */
+dialog:has(.ra){width:min(760px,96vw);max-height:92dvh}
+#list:has(.ra)>p{font-size:13px;line-height:1.4;color:#41596a;margin:0 0 8px}
+.ra{--ink:#243749;--train:#2f7d63;--porter:#c4862a;--paused:#8a97a3;--card:#fffdf6;--line:#b7c8d1;--hl:#ff8a2a;clear:both}
+#list .ra span,#list .ra .ra-copy{float:none}
+#list .ra small{margin:0;letter-spacing:0;text-transform:none}
+#list .ra button{width:auto;margin:0;text-align:left;font-size:13px;line-height:1.2;background:var(--card);border:1.5px solid #718d9c;box-shadow:0 2px #7591a2;border-radius:10px;padding:5px 9px;min-height:40px}
+#list .ra button:enabled:hover:not([aria-pressed=true]){border-color:#236485;background:#e7f5fb;filter:none}
+#list .ra button:disabled{background:#e7edf0;color:#677886;border-color:#c3d0d7;box-shadow:none;cursor:default}
+#list .ra button:focus-visible{outline:3px solid #1f7fc0;outline-offset:2px}
+.ra img{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}
+.ra .ra-art,.ra .ra-cargo,.ra .ra-stop-art,.ra .ra-wagon-art,.ra .ra-group-art,.ra .ra-chip-art{grid-template:100% / 100%}
+.ra .ra-art{display:grid;place-items:center;flex:none;width:44px;height:40px}
+.ra .ra-copy{display:flex;flex-direction:column;min-width:0;flex:1}
+.ra .ra-copy strong{font-size:14px;overflow-wrap:anywhere}
+.ra .ra-copy small{font-size:12px;font-weight:500;color:#4c6476;line-height:1.3}
+.ra .ra-price{flex:none;background:#ffe096;border:1px solid #daa042;border-radius:8px;padding:2px 7px;color:#673e0b;font-size:13px;font-variant-numeric:tabular-nums}
+.ra button:disabled .ra-price{background:#eef0ef;border-color:#c5cdd2;color:#6f7d88}
+.ra .ra-cargo{display:inline-grid;place-items:center;width:26px;height:20px;flex:none}
+
+/* Tabs stay pinned to the top of the scrolling dialog. */
+.ra-tabs{position:sticky;top:-18px;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 -4px 10px;padding:6px 4px;background:#fff9ea;border-bottom:1px solid #d9d0b9}
+.ra-offer+.ra-grid,.ra-chip+.ra-grid{margin-top:10px}
+@media(max-width:660px){.ra-tab .ra-badge{display:none}}
+#list .ra .ra-tab{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;font-size:14px;background:#e5eff2;border-color:#9fb6c3;box-shadow:0 2px #9fb6c3}
+#list .ra .ra-tab[aria-selected=true]{background:#ffcf5a;border-color:var(--ink);box-shadow:0 3px var(--ink)}
+.ra-tab .ra-art{width:32px;height:28px}
+.ra .ra-badge{font-size:11px;background:var(--ink);color:#fff;border-radius:9px;padding:1px 6px;font-variant-numeric:tabular-nums}
+.ra-note{margin:0 0 10px;padding:7px 10px;border-radius:9px;background:#e4f3ea;border:1px solid #9ccab2;color:#1f5a44;font-size:13px}
+.ra-section{margin:14px 0 4px}
+.ra-section>h3,.ra-group-head{display:flex;align-items:center;gap:8px;margin:0 0 8px;text-transform:uppercase;color:#49657a;font-size:11px;letter-spacing:1.3px}
+.ra-meta{margin-left:auto;text-transform:none;letter-spacing:0;font-size:12px;font-weight:600;color:#5f7686}
+.ra-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.ra-hint{font-size:13px;color:#4c6476;margin:6px 0}
+.ra-empty{display:flex;align-items:center;gap:12px;padding:12px;border:1.5px dashed #a9bcc7;border-radius:12px;margin:12px 0;background:#f4f8f7}
+.ra-empty .ra-art{width:72px;height:60px}
+.ra-empty p{margin:0}
+
+/* Guidance card before the Rail shop exists. */
+.ra-guide{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;background:linear-gradient(120deg,#cce6ef,#eaf4f3 70%);border:1px solid #a7c7d1;margin-bottom:10px}
+.ra .ra-guide-art{width:96px;height:86px}
+#list .ra .ra-cta{display:flex;align-items:center;gap:8px;margin-top:8px;align-self:flex-start;background:#ffcf5a;border-color:var(--ink);box-shadow:0 3px var(--ink);font-size:14px}
+.ra-cta .ra-art{width:30px;height:28px}
+
+/* Stats strip. */
+.ra-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px;margin-bottom:10px}
+.ra-stat{display:flex;align-items:center;gap:7px;padding:5px 8px;border-radius:10px;background:#eef5f6;border:1px solid #c6d7de;min-height:48px}
+.ra-stat .ra-art{width:36px;height:30px}
+.ra-stat .ra-copy strong{font-size:17px;font-variant-numeric:tabular-nums}
+.ra-stat .ra-copy small{font-size:11px}
+#list .ra button.ra-svc{display:flex;align-items:center;gap:7px;background:#f6f9f9;border:1px solid #c6d7de;box-shadow:none;min-height:48px}
+#list .ra button.ra-svc.zero{opacity:.65}
+.ra .ra-dot{width:12px;height:12px;border-radius:50%;flex:none;border:2px solid var(--ink)}
+.ra .train .ra-dot{background:var(--train)}
+.ra .porter .ra-dot{background:var(--porter)}
+.ra .paused .ra-dot{background:var(--paused)}
+
+/* Schematic map (isometric, like the world). */
+.ra-map{position:relative;width:100%;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 30% 20%,#ffffff 0,#e9f3f6 45%,#d6e7ee 100%);border:1.5px solid #9fb6c3;box-shadow:inset 0 2px 8px #1f405b18}
+.ra-map svg{position:absolute;inset:0;width:100%;height:100%}
+.ra-map.compact{margin:6px 0}
+.ra-map.compact .ra-bed,.ra-map.compact .ra-rail,.ra-map.compact .ra-junction{opacity:.32}
+.ra-leader{stroke:#567789;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.ra-anchor{fill:#192f3e;stroke:#fff;stroke-width:1;vector-effect:non-scaling-stroke}
+#list .ra .dense .ra-stop{width:40px;height:40px;transform:translate(-50%,-50%);justify-content:center;padding:2px}
+#list .ra .dense .ra-stop-name{display:none}
+#list .ra .dense .ra-stop:is(:hover,:focus-visible){z-index:2}
+#list .ra .dense .ra-stop:is(:hover,:focus-visible) .ra-stop-name{display:block;position:absolute;bottom:95%;padding:3px 5px;border-radius:5px;background:#243749;color:white;max-width:130px}
+.ra-map.empty{display:flex;align-items:center;gap:12px;padding:12px;aspect-ratio:auto}
+.ra-map.empty .ra-art{width:70px;height:56px}
+.ra-map.empty p{margin:0;font-size:13px}
+.ra-bed{fill:none;stroke:#6f5a45;stroke-width:9px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ra-rail{fill:none;stroke:#e8dcc4;stroke-width:3px;stroke-dasharray:2 4;stroke-linecap:butt;vector-effect:non-scaling-stroke}
+.compact .ra-bed{stroke-width:7px}
+.ra-hl{fill:none;stroke:var(--hl);stroke-width:8px;stroke-linecap:round;stroke-linejoin:round;opacity:.9;vector-effect:non-scaling-stroke}
+.ra-hl-dash{fill:none;stroke:#fff6d8;stroke-width:2.5px;stroke-dasharray:6 6;vector-effect:non-scaling-stroke;animation:ra-flow 1s linear infinite}
+@keyframes ra-flow{to{stroke-dashoffset:-12}}
+.ra-junction{fill:#fff;stroke:var(--ink);stroke-width:1.5px;vector-effect:non-scaling-stroke}
+.ra-coupler{fill:none;stroke:var(--ink);stroke-width:2px;vector-effect:non-scaling-stroke}
+.ra-wagon{fill:#dbe8ee;stroke:var(--ink);stroke-width:1.5px;vector-effect:non-scaling-stroke}
+.ra-wagon.full{fill:#f2a93b}
+.ra-engine{fill:#c8462f;stroke:var(--ink);stroke-width:2px;vector-effect:non-scaling-stroke}
+.ra-train:not(.busy) .ra-engine{fill:#7d8f9c}
+.ra-num{fill:#fff;font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#list .ra .ra-stop{position:absolute;z-index:1;transform:translate(-50%,-62%);display:flex;flex-direction:column;align-items:center;gap:0;padding:2px 3px 3px;min-height:0;background:#fffdf6e6;border:1.5px solid #8aa2b0;border-radius:9px;box-shadow:0 2px #7591a255}
+.ra-stop.yard{position:absolute;z-index:1;transform:translate(-50%,-62%);display:flex;flex-direction:column;align-items:center;padding:2px 3px;border-radius:9px;background:#eef3f5cc;border:1.5px dashed #8aa2b0;pointer-events:auto}
+#list .ra .ra-stop.on{border-color:var(--hl);box-shadow:0 0 0 3px #ff8a2a55}
+.ra .ra-stop-art{width:30px;height:26px;display:grid;place-items:center}
+.ra .ra-stop-name{font-size:10px;line-height:1.1;max-width:78px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#2b4152}
+.compact .ra-stop-name{display:none}
+.compact .ra-stop-art{width:24px;height:20px}
+.ra-compass{position:absolute;right:8px;top:8px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:#fffdf6;border:1.5px solid var(--ink);font-size:11px;color:var(--ink)}
+.ra-compass::before{content:'';position:absolute;width:3px;height:9px;background:#c8462f;top:-6px;left:11.5px;transform-origin:50% 19px;transform:rotate(60deg);border-radius:2px}
+
+/* Map tools. */
+.ra-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 0}
+.ra-seg{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}
+.ra-seg-label{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:#5f7686;margin-right:2px}
+#list .ra .ra-seg button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:4px 9px;box-shadow:0 1.5px #7591a2}
+#list .ra .ra-seg button[aria-pressed=true]{background:#2f5d78;border-color:var(--ink);color:#fff;box-shadow:0 2px var(--ink)}
+.ra-glyph{width:20px;height:20px}
+.ra-glyph .bed{stroke:#6f5a45;stroke-width:5;stroke-linecap:round}
+.ra-glyph .rail{stroke:#efe4cf;stroke-width:1.8;stroke-dasharray:1.5 2.5}
+#list .ra .ra-toggle{display:inline-flex;align-items:center;gap:8px;min-height:36px}
+.ra-knob{position:relative;width:36px;height:20px;border-radius:10px;background:#b6c4cc;border:1.5px solid var(--ink);transition:background .15s}
+.ra-knob::after{content:'';position:absolute;top:1px;left:1px;width:15px;height:15px;border-radius:50%;background:#fff;border:1.5px solid var(--ink);box-sizing:border-box;transition:transform .15s}
+.ra-toggle[aria-pressed=true] .ra-knob{background:var(--train)}
+.ra-toggle[aria-pressed=true] .ra-knob::after{transform:translateX(16px)}
+
+/* Stations. */
+#list .ra button.ra-bulk-buy{display:flex;align-items:center;gap:8px;width:100%;margin-bottom:8px;background:#fff4cf;border-color:#a97d27;box-shadow:0 2px #a97d27}
+.ra-bulk-buy .ra-art{width:34px;height:30px}
+.ra-station{display:flex;flex-direction:column;gap:5px;padding:6px;border-radius:12px;background:#f3f6f6;border:1.5px dashed #a9bcc7}
+.ra-station.linked{background:var(--card);border:1.5px solid #8eb5a5}
+#list .ra .ra-station-main,.ra-station div.ra-station-main{display:flex;align-items:center;gap:8px;width:100%;background:transparent;border:0;box-shadow:none;padding:2px}
+#list .ra button.ra-station-main:enabled:hover{background:#e7f5fb}
+.ra-station .ra-art{width:52px;height:46px;border-radius:9px;background:linear-gradient(#c4e1ef,#edf4f5 70%)}
+.ra .ra-state{font-weight:700!important;color:#7a6a4b!important}
+.ra-station.linked .ra-state{color:var(--train)!important}
+#list .ra .ra-buy{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:36px;background:#ffcf5a;border-color:var(--ink);box-shadow:0 2px var(--ink)}
+
+/* Fleet. */
+#list .ra .ra-offer,.ra div.ra-offer{display:flex;align-items:center;gap:8px;min-height:60px;width:100%}
+.ra div.ra-offer.done{padding:5px 9px;border-radius:10px;background:#e4f3ea;border:1.5px solid #9ccab2}
+#list .ra button.ra-offer:enabled{background:#fff4cf;border-color:#a97d27;box-shadow:0 2px #a97d27}
+.ra-offer .ra-art{width:50px;height:46px}
+.ra .ra-tag.remote{background:#dfe3f7;color:#34407a}
+#list .ra button.ra-offer.ra-remote:enabled{background:#eef0fb;border-color:#5a64a8;box-shadow:0 2px #5a64a8}
+#list .ra button.ra-offer.ra-short:enabled .ra-price{opacity:.7}
+.ra-route.remote{background:linear-gradient(90deg,#eef0fb,var(--card) 60%)}
+.ra-trains-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px}
+.ra-train-card{min-width:0;padding:8px;border-radius:12px;background:var(--card);border:1.5px solid #718d9c;box-shadow:0 2px #7591a2;display:flex;flex-direction:column;gap:7px}
+.ra-train-card.idle{background:#f2f4f4;border-color:#b4c2ca;box-shadow:none}
+.ra-train-head{display:flex;align-items:center;gap:8px}
+.ra .ra-engine-art{width:54px;height:42px}
+.ra-train-card.idle .ra-engine-art{filter:saturate(.5)}
+.ra-train-copy{flex:1;min-width:0}
+.ra-train-title{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ra-train-title strong{font-size:15px}
+.ra-tag{font-size:11px;font-weight:700;padding:1px 7px;border-radius:8px;background:#d8e4ea;color:#304a5c}
+.ra-tag.haul{background:#ffe096;color:#673e0b}
+.ra-tag.fetch{background:#cfe9dc;color:#1f5a44}
+.ra-tag.wait{background:#e1dcf5;color:#43386f}
+.ra-tag.spill{background:#ffd9c6;color:#7a3416}
+.ra-trip{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:#465f73;margin-top:2px;min-width:0}
+.ra-trip span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#list .ra .ra-icon-btn{flex:none;width:42px;height:42px;padding:3px;display:grid;place-items:center}
+.ra-icon-btn .ra-art{width:30px;height:30px}
+.ra-meter{display:flex;align-items:center;gap:8px}
+.ra-bar{flex:1;height:10px;border-radius:6px;background:#dfe9ee;border:1.5px solid var(--ink);overflow:hidden}
+.ra-bar span{display:block;height:100%;background:linear-gradient(#ffc45a,#e9952c);transition:width .3s}
+.ra-meter-n{font-size:12px;font-variant-numeric:tabular-nums;color:#304a5c}
+.ra-wagons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.ra-wagon-slot{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:3px 2px 2px;border-radius:9px;background:#eef4f6;border:1.5px solid #9fb6c3;min-height:64px}
+.ra-wagon-slot.full{background:#fff3d6;border-color:#d0a24e}
+.ra .ra-wagon-art{width:40px;height:30px;display:grid;place-items:center}
+.ra-gauge{position:absolute;left:4px;top:5px;bottom:20px;width:5px;border-radius:3px;background:#d3dee3;overflow:hidden;display:flex;align-items:flex-end}
+.ra-gauge span{display:block;width:100%;background:#e9952c}
+.ra-wagon-n{display:flex;align-items:center;gap:2px;font-size:11px;font-variant-numeric:tabular-nums;color:#304a5c}
+.ra-wagon-n .ra-cargo{width:18px;height:14px}
+.ra-wagon-slot.empty{border-style:dashed;background:transparent;border-color:#c3d0d7}
+#list .ra button.ra-wagon-slot.add{justify-content:center;align-items:center;min-height:64px;padding:3px;border-style:dashed;background:#fff4cf;border-color:#a97d27;box-shadow:none}
+#list .ra button.ra-wagon-slot.add:disabled{background:#f1f3f2;border-color:#c3d0d7}
+.ra-plus{font-size:22px;line-height:1;font-weight:800}
+.ra-wagon-slot .ra-price{font-size:11px;padding:1px 5px}
+
+/* Routes. */
+.ra-chips,.ra-bulk{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
+#list .ra .ra-chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 10px;border-radius:18px;box-shadow:0 1.5px #7591a2}
+#list .ra .ra-chip[aria-pressed=true]{background:#2f5d78;color:#fff;border-color:var(--ink)}
+.ra-chip-n{font-size:11px;background:#0000001a;border-radius:8px;padding:0 6px;font-variant-numeric:tabular-nums}
+.ra .ra-chip-art{width:24px;height:20px}
+.ra-x{font-size:16px;line-height:1}
+.ra-bulk{padding:6px 8px;border-radius:12px;background:#eef4f6;border:1px solid #c6d7de}
+.ra-group{margin:10px 0 4px}
+.ra-group-head{margin-bottom:6px}
+.ra .ra-group-art{width:34px;height:28px}
+.ra-group-name{color:#2b4152;font-size:12px}
+.ra-tally{margin-left:auto;display:flex;gap:4px}
+.ra-tally-n{min-width:22px;text-align:center;border-radius:8px;padding:1px 6px;color:#fff;letter-spacing:0;font-size:11px}
+.ra-tally-n.train{background:var(--train)}
+.ra-tally-n.porter{background:var(--porter)}
+.ra-tally-n.paused{background:var(--paused)}
+.ra-route{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px 8px;padding:5px 6px 5px 5px;margin-bottom:5px;border-radius:12px;background:var(--card);border:1.5px solid #c6d7de;border-left:5px solid var(--porter)}
+.ra-route.train{border-left-color:var(--train)}
+.ra-route.paused{border-left-color:var(--paused);background:#f2f4f4}
+.ra-route.sel{border-color:var(--hl);border-left-color:var(--hl);box-shadow:0 0 0 2px #ff8a2a33}
+.ra-route.fuel{background:linear-gradient(90deg,#fff0e2,var(--card) 60%)}
+#list .ra .ra-route-main{display:flex;align-items:center;gap:7px;background:transparent;border:0;box-shadow:none;padding:3px 4px;min-width:0}
+.ra-route-main .ra-cargo{width:32px;height:24px}
+.ra-route-main .ra-copy strong{font-size:13px}
+.ra .ra-status.train{color:var(--train)}
+.ra .ra-status.porter{color:#8f5f15}
+.ra .ra-status.paused{color:#677886}
+#list .ra .ra-modes button{min-width:52px;font-size:12px;padding:4px 7px}
+#list .ra .ra-modes button.auto[aria-pressed=true]{background:var(--train)}
+#list .ra .ra-modes button.porter[aria-pressed=true]{background:#b37620}
+#list .ra .ra-modes button.paused[aria-pressed=true]{background:#6f7d88}
+#list .ra .ra-prio button{min-width:34px;padding:4px 6px}
+.ra-bars{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
+.ra-bars i{display:block;width:4px;border-radius:1px;background:#b9c7cf}
+.ra-bars i:nth-child(1){height:5px}.ra-bars i:nth-child(2){height:9px}.ra-bars i:nth-child(3){height:14px}
+.ra-bars i.on{background:#e48a24}
+[aria-pressed=true] .ra-bars i{background:#ffffff55}
+[aria-pressed=true] .ra-bars i.on{background:#ffd36a}
+.ra-top{display:inline-flex;align-items:center;gap:3px;font-size:12px;color:#a13f22;padding:0 6px}
+.ra .ra-top-art{width:22px;height:22px}
+.ra-route-more{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;padding:2px 2px 4px}
+.ra-route-more .ra-hint{margin:0}
+.ra-route-more>button{align-self:flex-start}
+
+@media(max-width:560px){
+  dialog:has(.ra){padding:12px}
+  .ra-tabs{top:-12px}
+  #list .ra .ra-tab{flex-direction:column;gap:0;min-height:52px;font-size:12px;padding:3px}
+  .ra-tab .ra-art{width:28px;height:22px}
+  .ra-stats{grid-template-columns:repeat(3,1fr)}
+  .ra-stat{padding:4px 5px;gap:4px}
+  .ra-stat .ra-art{display:none}
+  .ra-stat .ra-copy strong{font-size:15px}
+  .ra-grid,.ra-trains-list{grid-template-columns:minmax(0,1fr)}
+  #list .ra .dense .ra-stop{width:32px;height:32px}
+  .ra-wagon-n .ra-cargo{width:14px}
+  .ra-wagon-n{font-size:10px}
+  .ra .ra-stop-name{display:none}
+  .ra .ra-stop-art{width:24px;height:20px}
+  .ra-route{grid-template-columns:minmax(0,1fr) auto}
+  .ra-route .ra-route-main{grid-column:1/-1}
+  .ra-tools{justify-content:flex-start}
+  .ra-guide{gap:8px}
+  .ra .ra-guide-art{width:68px;height:64px}
+}
+@media(max-width:360px){
+  .ra-route{grid-template-columns:1fr;gap:5px}
+  .ra-wagon-n .ra-cargo{display:none}
+  #list .ra .ra-modes button{min-width:46px}
+  .ra-map.dense{min-height:195px}
+}
+@media(prefers-reduced-motion:reduce){.ra-hl-dash{animation:none}.ra-bar span,.ra-knob,.ra-knob::after{transition:none}}

@@ -1,0 +1,30 @@
+/* Rivers, bridges, lakes and roads (geography-ui.js). Panels reuse #list .wild. */
+.geo-lake{fill:#c4e3f0;stroke:#7fb0ca;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.geo-river{fill:#5ea9d0;stroke:#3a7fa8;stroke-width:1;vector-effect:non-scaling-stroke}
+.geo-peak{fill:#a0adb9;stroke:#5d6d7d;stroke-width:1;vector-effect:non-scaling-stroke}
+.geo-peak.high{fill:#8696a7}
+.geo-road{fill:none;stroke:#b07a4d;stroke-width:2.5;stroke-dasharray:6 4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.geo-cross{stroke:#243749;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.geo-cross.ford{fill:#e9f6fb;stroke-dasharray:3 3}
+.geo-cross.tier0{fill:#ffffff}
+.geo-cross.tier1{fill:#e8c08e}
+.geo-cross.tier2{fill:#b9784a}
+.geo-cross.tier3{fill:#6d7b8c}
+
+#list .geo-progress{height:10px;margin:2px 0 4px;border:2px solid #243749;border-radius:6px;background:#e3eef3;overflow:hidden}
+#list .geo-progress span{display:block;height:100%;background:linear-gradient(#ffd77a,#f0a640);border-right:1px solid #9a6a2c}
+
+#list .geo-map .geo-town,#list .geo-map .geo-post{position:absolute;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}
+#list .geo-map .geo-town{width:14px;height:14px;background:#e8a72c;border:2px solid #243749}
+#list .geo-map .geo-post{width:8px;height:8px;background:#2f8354;border:1.5px solid #fff;box-shadow:0 0 0 1px #243749}
+#list button.geo-pin{position:absolute;z-index:2;display:grid;place-items:center;width:28px;height:28px;min-height:0;margin:0;padding:0;transform:translate(-50%,-50%);
+  border:2px solid #243749;border-radius:50%;box-shadow:0 2px #243749;background:#fffdf6;font-size:13px;font-weight:800;line-height:1;text-align:center}
+#list button.geo-pin::before{content:'';position:absolute;inset:-8px;border-radius:50%}
+#list button.geo-pin span{float:none}
+#list button.geo-pin:active{transform:translate(-50%,-44%);box-shadow:0 1px #243749}
+#list button.geo-pin.ford{background:#e9f6fb;border-style:dashed;color:#3a7fa8}
+#list button.geo-pin.tier1{background:#f3d3a6}
+#list button.geo-pin.tier2{background:#d39a68}
+#list button.geo-pin.tier3{background:#9eabba;color:#fff}
+#list button.geo-pin[aria-pressed="true"]{outline:3px solid #1f7fc0;outline-offset:1px;z-index:3}
+@media(max-width:600px){#list button.geo-pin{width:24px;height:24px;font-size:12px}}

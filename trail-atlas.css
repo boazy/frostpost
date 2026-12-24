@@ -1,0 +1,161 @@
+/* Trail atlas (trail-atlas.js). Scoped under .ta; overrides the generic #list button, span and small rules. */
+dialog:has(>#list>.ta){width:min(780px,96vw);max-height:92dvh;padding:16px}
+dialog:has(>#list>.ta) h2{margin:2px 0 6px;font-size:21px;letter-spacing:-.4px}
+#list:has(>.ta)>p{margin:0 0 10px;font-size:13px;line-height:1.45;color:#41596a}
+.ta{--ink:#243749;--paper:#fff9ea;--card:#fffdf6;--line:#b7c8d1;--gold:#ffcf5a;--trail:#8a5a32;--rail:#3b4652;clear:both;display:flex;flex-direction:column;gap:10px}
+#list .ta span,#list .ta small{float:none}
+#list .ta small{display:block;margin:0;letter-spacing:0;text-transform:none;font-size:12px;font-weight:500;color:#4c6476;line-height:1.3}
+#list .ta button{width:auto;margin:0;text-align:left;font-size:14px;line-height:1.2;background:var(--card);border:1.5px solid #718d9c;box-shadow:0 2px #7591a2;border-radius:12px;padding:6px 10px}
+#list .ta button:enabled:hover{border-color:#236485;background:#e7f5fb;filter:none}
+#list .ta button:disabled{background:#e7edf0;color:#5d6e7c;border-color:#c3d0d7;box-shadow:none;cursor:default}
+#list .ta button:focus-visible{outline:3px solid #1f7fc0;outline-offset:2px}
+.ta img{width:100%;height:100%;object-fit:contain;min-width:0;min-height:0}
+
+/* Bearings stay in compass order across visits; the route underneath is saved. */
+#list .region-chart{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,2vw,15px);padding:10px;border-radius:15px;overflow:hidden;border:2px solid #354f61}
+.region-chart svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#list .region-chart .in-row,.chart-home{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;line-height:1.12;font-size:clamp(11px,3vw,14px);padding:5px 1px;min-height:89px;box-shadow:0 2px #44576a;background:#fffcf3ec;border:1.5px solid #536b77;border-radius:13px}
+#list .region-chart .in-row small{font-size:11px}
+#list .region-chart img{width:48px;height:38px;object-fit:contain}
+#list .region-chart .charted{background:#d6f2e4;border-color:#39836a}
+#list .region-chart .current{background:#ffda80}
+#list .chart-home{grid-area:2/2;background:none;border:none;box-shadow:none;font-weight:800}
+#list .chart-home img{width:75%;height:52px}
+
+/* Progress strip */
+.ta-stats{display:grid;grid-template-columns:auto auto 1fr auto;gap:6px}
+.ta-stat{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;padding:5px 10px;border-radius:10px;background:#eaf3f4;border:1px solid #c3d6dc}
+#list .ta-stat small{font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:700;color:#5a7386}
+.ta-stat strong{font-size:16px;font-variant-numeric:tabular-nums}
+.ta-pips{display:flex;gap:3px}
+.ta-pips i{width:10px;height:6px;border-radius:3px;background:#c8d6dc}
+.ta-pips i.is-on{background:#2f8a64}
+.ta-pips i.is-rail.is-on{background:var(--rail)}
+.ta-goods{display:flex;flex-wrap:wrap;align-items:center;gap:3px 7px;font-size:13px;font-variant-numeric:tabular-nums}
+.ta-goods em{font-style:normal;font-weight:600;color:#a0552e}
+.ta-good{display:inline-flex;align-items:center;gap:2px}
+.ta-good img{width:24px;height:18px}
+.ta-good.is-met{color:#256b4f}
+
+/* Reminders */
+.ta-note{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:#fff0c9;border:1.5px solid #dba84a;font-size:13px;font-weight:500;line-height:1.4;color:#5b3f12}
+.ta-note>span{flex:1;min-width:0}
+.ta-note.is-away{background:#e6f0f6;border-color:#a8c1d1;color:#2f4b60}
+#list .ta .ta-note-go{flex:none;background:var(--gold);border:2px solid var(--ink);box-shadow:0 3px var(--ink);font-weight:700}
+
+/* Map */
+.ta-map{position:relative;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#e8f3f7;box-shadow:0 3px #24374933 inset}
+.ta-map.is-tall{max-height:min(560px,58dvh);overflow-y:auto;overscroll-behavior:contain}
+.ta-svg{display:block;width:100%;height:auto;font-family:ui-rounded,system-ui,sans-serif}
+.ta-bg{fill:#eaf5f9}
+.ta-map.is-mountain .ta-bg{fill:#e6eff5}
+.ta-drift{fill:#fff;opacity:.75}
+.ta-peak{fill:#8ba5b8;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+.ta-peak.ta-far{fill:#b8cbd8;stroke:#7c96a8;stroke-width:1}
+.ta-cap{fill:#fff}
+.ta-rock{fill:#9aa7b0;stroke:var(--ink);stroke-width:1.2;stroke-linejoin:round}
+.ta-river-bank{fill:none;stroke:#5f98b4;stroke-width:20;stroke-linecap:round;stroke-linejoin:round}
+.ta-river{fill:none;stroke:#a9dcef;stroke-width:15;stroke-linecap:round;stroke-linejoin:round}
+.ta-river-shine{fill:none;stroke:#f3fcff;stroke-width:2;stroke-linecap:round;stroke-dasharray:10 18}
+.ta-lake{fill:#b4e0f0;stroke:#5f98b4;stroke-width:2.5}
+.ta-hole{fill:#2f6f8e;stroke:#fff;stroke-width:1.5}
+.ta-floe{fill:#fff;stroke:#5f98b4;stroke-width:1.2}
+.ta-gorge{fill:#3b4b5a;stroke:var(--ink);stroke-width:1.2;stroke-linejoin:round}
+.ta-trestle{fill:none;stroke:#7a4a26;stroke-width:3;stroke-linecap:round}
+.ta-trestle.is-broken{stroke:#9b5a33}
+.ta-deck{fill:#c98a52;stroke:var(--ink);stroke-width:1.2}
+.ta-logs rect{fill:#b77648;stroke:var(--ink);stroke-width:1.2}
+.ta-track-glow{fill:none;stroke:#fff;stroke-width:10;stroke-linecap:round;opacity:.9}
+.ta-track{fill:none;stroke:var(--trail);stroke-width:3;stroke-linecap:round;stroke-dasharray:7 5}
+.ta-track.is-unknown{stroke:#9aafbd;stroke-width:2.5;stroke-dasharray:2 7}
+.ta-track.is-loop{stroke:#26845a;stroke-width:4}
+.ta-track.is-dash{stroke:#cb562a;stroke-width:4}
+.ta-bed{fill:none;stroke:#7d8a94;stroke-width:12;stroke-linecap:round;opacity:.45}
+.ta-ties{fill:none;stroke:#6b4a2f;stroke-width:11;stroke-dasharray:2.5 4.5}
+.ta-rails{fill:none;stroke:var(--rail);stroke-width:5}
+.ta-train{pointer-events:none;filter:drop-shadow(0 2px 1px #24374955)}
+.ta-ground{fill:#fff;stroke:#9cb8c8;stroke-width:1.5}
+.ta-cabin{fill:#b77648;stroke:var(--ink);stroke-width:1.5}
+.ta-roof{fill:#ce5d41;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+.ta-door{fill:#4a2d1a}
+.ta-tent{fill:#f0d9a6;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+.ta-pole{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.ta-flag{fill:#2f8a64;stroke:var(--ink);stroke-width:1.2}
+.ta-flag.is-claim{fill:#ffbe42}
+.ta-fire{fill:#ff8a2a;stroke:#ce5d41;stroke-width:1}
+.ta-mound{fill:#dfe8ed;stroke:#8fa4b2;stroke-width:1.5}
+.ta-smoke circle{fill:#dbe5ea;opacity:.8;animation:ta-smoke 3.2s ease-out infinite}
+.ta-smoke circle:nth-child(2){animation-delay:-1.1s}
+.ta-smoke circle:nth-child(3){animation-delay:-2.2s}
+.ta-step{fill:var(--gold);stroke:var(--ink);stroke-width:1.5}
+.ta-step-n{font-size:11px;font-weight:800;fill:var(--ink)}
+.ta-name{font-size:13px;font-weight:800;fill:var(--ink);paint-order:stroke;stroke:#f6fbfd;stroke-width:4;stroke-linejoin:round}
+.ta-state{font-size:11px;font-weight:650;fill:#3d6b52;paint-order:stroke;stroke:#f6fbfd;stroke-width:4;stroke-linejoin:round}
+.ta-state.is-locked{fill:#7a8b97}
+.ta-state.is-here{fill:#b4432d}
+.ta-stop{cursor:pointer;outline:none}
+.ta-hit{fill:transparent}
+.ta-ring{fill:#ffcf5a55;stroke:#c4862a;stroke-width:2;stroke-dasharray:6 4;opacity:0;transition:opacity .15s}
+.ta-stop:hover .ta-ring{opacity:.5}
+.ta-stop.is-picked .ta-ring{opacity:1;animation:ta-march 1.4s linear infinite}
+.ta-stop:focus-visible .ta-ring{opacity:1;stroke:#1f7fc0;stroke-width:3}
+.ta-here path{fill:#ce5d41;stroke:var(--ink);stroke-width:1.5}
+.ta-here circle{fill:#fff}
+.ta-here{animation:ta-bob 1.6s ease-in-out infinite}
+
+/* Legend */
+.ta-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:-4px;font-size:11px;font-weight:600;color:#4c6476}
+#list .ta-legend span{display:inline-flex;align-items:center;gap:5px}
+.ta-legend i{display:inline-block;width:22px;height:6px;border-radius:3px}
+.ta-key-track{background:repeating-linear-gradient(90deg,var(--trail) 0 6px,transparent 6px 10px)}
+.ta-key-unknown{background:repeating-linear-gradient(90deg,#9aafbd 0 2px,transparent 2px 8px)}
+.ta-key-rail{height:8px!important;background:repeating-linear-gradient(90deg,#6b4a2f 0 2px,var(--rail) 2px 6px)}
+.ta-key-river{background:#a9dcef;box-shadow:0 0 0 1.5px #5f98b4 inset}
+.ta-key-peak{width:0!important;height:0!important;border-radius:0!important;border:7px solid transparent;border-bottom:11px solid #8ba5b8;border-top:0}
+
+/* Selected stop */
+.ta-card{display:flex;flex-direction:column;gap:7px;padding:10px 12px;border-radius:14px;background:var(--card);border:1.5px solid #718d9c;box-shadow:0 2px #7591a2}
+.ta-card-head{display:flex;align-items:center;gap:10px}
+.ta-card-art{flex:none;width:72px;height:62px;padding:3px;border-radius:10px;background:linear-gradient(#c4e1ef,#edf4f5 70%)}
+.ta-card-copy{flex:1;min-width:0}
+.ta-card-copy strong{display:inline-flex;align-items:center;gap:6px;margin-right:6px;font-size:16px;vertical-align:middle}
+#list .ta-card-copy small{margin-top:4px;font-size:13px}
+.ta-step-chip{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--gold);border:1.5px solid var(--ink);font-size:12px}
+.ta-tag{display:inline-block;margin:2px 4px 2px 0;padding:1px 8px;border-radius:10px;font-size:12px;line-height:18px;white-space:nowrap;background:#e1edf1;color:#3f5a6f;vertical-align:middle}
+.ta-tag.is-done{background:#d7f2e5;color:#2c7a5a}
+.ta-tag.is-open{background:#fff0c9;color:#7a4f0f}
+.ta-tag.is-here{background:#ce5d41;color:#fff}
+.ta-tag.is-biome{background:#dcebf6;color:#2f5875}
+.ta-card p{margin:0;font-size:13px;line-height:1.4}
+.ta-card .ta-fine{font-size:12px;color:#4c6476}
+.ta-bar{height:8px;border-radius:4px;background:#dde7ec;overflow:hidden;border:1px solid #b5c7d1}
+.ta-bar span{display:block;height:100%;background:linear-gradient(90deg,#2f8a64,#55b386)}
+.ta-supplies{display:flex;flex-direction:column;gap:3px;padding:6px 8px;border-radius:10px;background:#f2f6f3;border:1px dashed #a9bcc7}
+#list .ta-supplies>small{font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:700;color:#5a7386}
+#list .ta .ta-go{align-self:stretch;text-align:center;padding:8px 14px;font-size:15px;font-weight:800;background:var(--gold);border:2px solid var(--ink);box-shadow:0 3px var(--ink)}
+#list .ta .ta-go:enabled:hover{background:#ffd978}
+#list .ta .ta-go small{text-align:center;margin-top:2px;color:#5b4520}
+#list .ta .ta-go:disabled small{color:#6f7d88}
+
+/* Hand-offs */
+.ta-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+#list .ta .ta-act{display:flex;align-items:center;gap:8px;min-height:52px;padding:5px 9px 5px 5px}
+#list .ta .ta-act.is-hot{background:#ffe6ab;border-color:#9d7338;box-shadow:0 2px #9d7338}
+.ta-act-art{display:grid;place-items:center;flex:none;width:42px;height:40px;border-radius:9px;background:#e1eef1}
+.ta-act-copy{flex:1;min-width:0;font-weight:700}
+
+@keyframes ta-march{to{stroke-dashoffset:-20}}
+@keyframes ta-bob{50%{transform:translate(0,-4px)}}
+@keyframes ta-smoke{0%{opacity:0;transform:translate(0,4px) scale(.6)}30%{opacity:.85}100%{opacity:0;transform:translate(3px,-8px) scale(1.2)}}
+.ta-smoke circle{transform-box:fill-box;transform-origin:center}
+
+@media(max-width:600px){
+  dialog:has(>#list>.ta){padding:12px}
+  .ta-stats{grid-template-columns:1fr 1fr}
+  .ta-stat.ta-sled{grid-column:1/-1;order:3}
+  .ta-card-art{width:58px;height:52px}
+  .ta-actions{grid-template-columns:1fr 1fr}
+  #list .ta .ta-act{min-height:48px;font-size:13px}
+  .ta-act-art{width:34px;height:34px}
+}
+@media(prefers-reduced-motion:reduce){.ta-here,.ta-smoke circle,.ta-stop.is-picked .ta-ring{animation:none}}

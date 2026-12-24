@@ -1,0 +1,133 @@
+/* Town streets planner (street-ui.js). Everything is scoped under #list .st; selectors use the #list id
+   to outrank the page's inline #list button rules. */
+dialog[open]:has(>#list>.st){display:flex;flex-direction:column;width:min(850px,98vw);height:min(920px,96dvh);max-height:96dvh;padding:12px 14px 10px}
+dialog:has(>#list>.st) #close{position:absolute;right:10px;top:8px}
+dialog:has(>#list>.st) h2{margin:2px 50px 4px 0}
+#list:has(>.st){display:flex;flex-direction:column;min-height:0;flex:1}
+#list:has(>.st)>p{margin:0 0 8px;font-size:13px;line-height:1.4;color:#3a5468}
+#list .st{--st-ink:#273949;--st-focus:#1f7fc0;display:grid;flex:1;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto minmax(145px,1fr) auto auto;grid-template-areas:"tools" "options" "status" "stage" "legend" "actions";gap:8px}
+#list .st span{float:none}
+#list .st button{width:auto;margin:0;text-align:center;font-size:14px;background:#fff9e9}
+#list .st button:focus-visible{outline:3px solid var(--st-focus);outline-offset:2px}
+
+/* Tools */
+#list .st-tools{grid-area:tools;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+#list .st .st-tool{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:56px;padding:4px 2px;background:#e6eef2;box-shadow:0 2px var(--st-ink);font-size:13px;line-height:1.1}
+#list .st .st-tool svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#list .st .st-tool small{margin:1px 0 0;font-size:11px;letter-spacing:0;text-transform:none;color:#4b6172}
+#list .st .st-tool[aria-pressed=true]{background:#ffca57;box-shadow:0 2px var(--st-ink),inset 0 0 0 2px var(--st-ink)}
+#list .st .st-tool.st-short small{color:#ab3627}
+
+/* Tool options */
+#list .st-options{grid-area:options;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-height:38px}
+#list .st-hint{flex:1 1 240px;margin:0;font-size:13px;line-height:1.4;color:#3a5468}
+#list .st-seg{display:flex;flex:none;border:2px solid var(--st-ink);border-radius:10px;overflow:hidden;background:#fff}
+#list .st .st-seg button{min-height:38px;padding:4px 10px;border:0;border-radius:0;box-shadow:none;font-size:13px;white-space:nowrap}
+#list .st .st-seg button+button{border-left:2px solid var(--st-ink)}
+#list .st .st-seg button[aria-pressed=true]{background:#cceafa}
+#list .st .st-seg button:active{transform:none}
+#list .st-label{display:flex;flex:1 1 220px;align-items:center;gap:6px;font-size:13px}
+#list .st-label input{flex:1;min-width:0;height:40px;padding:5px 9px;border:2px solid var(--st-ink);border-radius:8px;background:#fff;color:inherit;font:inherit;font-size:16px;user-select:text;-webkit-user-select:text}
+#list .st-label input:focus-visible{outline:3px solid var(--st-focus);outline-offset:1px}
+#list .st-count{min-width:34px;font-size:12px;color:#4b6172;font-variant-numeric:tabular-nums}
+#list .st-note{font-size:13px;color:#3f5a6f}
+
+/* Status */
+#list .st-status{grid-area:status;display:flex;align-items:center;gap:8px;min-height:32px;font-size:13px}
+#list .st-cash{flex:none;padding:4px 10px;background:#ffca57;border:2px solid var(--st-ink);border-radius:9px;font-size:15px;font-variant-numeric:tabular-nums}
+#list .st-cash.st-down{animation:st-down .6s}
+#list .st-cash.st-up{animation:st-up .6s}
+@keyframes st-down{30%{background:#ffb39c;transform:scale(1.08)}}
+@keyframes st-up{30%{background:#9ce1c5;transform:scale(1.08)}}
+#list .st-msg{flex:1;min-width:0;line-height:1.3;overflow-wrap:anywhere}
+#list .st-msg.st-info{color:#3f5a6f}
+#list .st-msg.st-good{color:#23604c}
+#list .st-msg.st-warn{color:#8a4b12}
+#list .st-msg.st-bad{color:#ab3627}
+#list .st-hover{flex:none;max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#4b6172}
+@media (pointer:coarse){#list .st-hover{display:none}}
+
+/* Map */
+#list .st-stage{grid-area:stage;position:relative;border:2px solid var(--st-ink);border-radius:12px;overflow:hidden;background:#e3f0f7}
+#list .st-scroll{display:flex;height:100%;overflow:auto;overscroll-behavior:contain;touch-action:none;cursor:crosshair;outline:none}
+#list .st-scroll.st-tap{cursor:pointer}
+#list .st-scroll.st-grab{cursor:grab}
+#list .st-scroll:focus-visible{box-shadow:inset 0 0 0 3px var(--st-focus)}
+#list .st-scroll svg{display:block;flex:none;margin:auto}
+#list .st-scroll svg *{pointer-events:none}
+#list .st-zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
+#list .st .st-zoom button{width:42px;height:42px;min-height:42px;padding:0;font-size:20px;line-height:1;background:#fff9e9e8}
+#list .st-compass{position:absolute;left:8px;top:8px;display:flex;flex-direction:column;align-items:center;padding:4px 6px 2px;border:2px solid var(--st-ink);border-radius:9px;background:#fff9e9e0;font-size:12px;pointer-events:none}
+#list .st-compass svg{width:16px;height:16px;fill:#ab3627}
+
+.st-map .st-out{fill:#e3f0f7}
+.st-map .st-town{fill:#ece5d3}
+.st-map .st-cells{fill:#fbf8ef;stroke:#d3dbe0;stroke-width:1;vector-effect:non-scaling-stroke}
+.st-map .st-pond{fill:#a9d6eecc;stroke:#6fa9cc;stroke-width:3}
+.st-map .st-road{fill:#b99467}
+.st-map .st-blocked{fill:url(#st-hatch)}
+.st-map .st-hatch-bg{fill:#ab362714}
+.st-map .st-hatch-line{stroke:#ab362766;stroke-width:3}
+.st-map .st-plot{fill:#fff4cf80;stroke:#a97d27;stroke-width:2;stroke-dasharray:6 5}
+.st-map .st-bld{fill:#cbe5eed9;stroke:#273949;stroke-width:2.5}
+.st-map .st-bld.st-fire{fill:#ffc58ad9}
+.st-map .st-bld-name{font:700 12px ui-rounded,system-ui,sans-serif;fill:#273949;text-anchor:middle;dominant-baseline:central}
+.st-map .st-fence line{stroke:#7a5230;stroke-width:3.5;stroke-linecap:round}
+.st-map .st-fence rect{fill:#5e3d22}
+.st-map .st-lamp-post{fill:#273949}
+.st-map .st-lamp-light{fill:#ffd76a}
+.st-map .st-sign-post{stroke:#6b4a2b;stroke-width:3;stroke-linecap:round}
+.st-map .st-sign-board{fill:#f6e2b3;stroke:#6b4a2b;stroke-width:2}
+.st-map .st-sign-text{font:700 10px ui-rounded,system-ui,sans-serif;fill:#3b2a17;text-anchor:middle;dominant-baseline:central}
+.st-map .st-wall{fill:none;stroke:#7b5a3a;stroke-width:9;stroke-linejoin:round}
+.st-map .st-wall-note{font:700 13px ui-rounded,system-ui,sans-serif;fill:#6b5a48;text-anchor:middle;letter-spacing:1px}
+.st-map .st-gate rect{fill:#7fb27a;stroke:#273949;stroke-width:2.5}
+.st-map .st-gate path{stroke:#273949;stroke-width:2}
+.st-map .st-gate.st-extra rect{fill:#ffca57}
+.st-map .st-gate.st-removable rect{stroke:#ab3627;stroke-width:4;stroke-dasharray:7 4}
+.st-map .st-slot{fill:#fff9e9d9;stroke:#1f7fc0;stroke-width:3;stroke-dasharray:5 4}
+.st-map .st-slot-plus{stroke:#1f7fc0;stroke-width:3;stroke-linecap:round}
+.st-map .st-cursor{fill:#1f7fc026;stroke:#1f7fc0;stroke-width:3;vector-effect:non-scaling-stroke}
+.st-map .st-cursor.st-no{fill:#ab362726;stroke:#ab3627}
+
+/* Legend and actions */
+#list .st-legend{grid-area:legend;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:#3f5a6f}
+#list .st-key{display:inline-flex;align-items:center;gap:5px}
+#list .st-key i{display:inline-block;width:14px;height:14px;border:1.5px solid var(--st-ink);border-radius:3px}
+#list .st-key-road{background:#b99467}
+#list .st-key-fence{background:repeating-linear-gradient(90deg,#5e3d22 0 3px,#f2d7a8 3px 7px)}
+#list .st-key-lamp{background:radial-gradient(#ffd76a 30%,#fff3c4 70%);border-radius:50%!important}
+#list .st-key-sign{background:#f6e2b3}
+#list .st-key-gate{background:#ffca57}
+#list .st-key-blocked{background:repeating-linear-gradient(45deg,#ab362733 0 3px,#ab362710 3px 6px)}
+#list .st-actions{grid-area:actions;display:flex;gap:8px;justify-content:flex-end}
+#list .st .st-back{background:#e6eef2}
+#list .st .st-done{background:#9ce1c5}
+
+@media (max-width:520px){
+  dialog[open]:has(>#list>.st){padding:10px 8px 8px}
+  #list:has(>.st)>p{font-size:12px}
+  #list .st{gap:6px}
+  #list .st-tools{gap:3px}
+  #list .st .st-tool{min-height:52px;padding:3px 0;font-size:11px}
+  #list .st .st-tool small{font-size:10px}
+  #list .st .st-seg button{padding:4px 6px;font-size:12px}
+  #list:has(>.st)>p{padding-right:44px}
+  #list .st-actions>button{flex:1}
+}
+/* Short landscape phones: tools in a side column, map takes the rest of the height. */
+@media (orientation:landscape) and (max-height:560px){
+  dialog[open]:has(>#list>.st){width:98vw;height:98dvh;max-height:98dvh;padding:8px 10px}
+  dialog:has(>#list>.st) #close{min-height:28px;top:3px;padding:1px 10px}
+  dialog:has(>#list>.st) h2{margin:0 0 4px;font-size:18px}
+  #list:has(>.st)>p{display:none}
+  #list .st{grid-template-columns:minmax(210px,270px) minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto;grid-template-areas:"tools stage" "options stage" "status stage" "legend stage" "actions stage";align-items:start;gap:6px 10px}
+  #list .st-tools{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #list .st .st-tool{min-height:46px}
+  #list .st-hint{font-size:12px}
+  #list .st-scroll{height:calc(98dvh - 70px);min-height:180px}
+  #list .st-legend{display:none}
+  #list .st-actions{justify-content:stretch}
+  #list .st-actions>button{flex:1;padding:6px}
+}
+@media (prefers-reduced-motion:reduce){#list .st-cash.st-down,#list .st-cash.st-up{animation:none}}

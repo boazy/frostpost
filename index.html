@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#d8efff">
+<title>Frostpost • Snowfield Trading Co.</title>
+<link rel="stylesheet" href="camera.css">
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;overflow:hidden;color:#203749;font:bold 15px ui-rounded,system-ui,sans-serif}canvas{display:block;touch-action:none;width:100vw;height:100dvh;cursor:crosshair}
+button{font:inherit;color:inherit;background:#fff9e9;border:2px solid #273949;border-radius:10px;box-shadow:0 3px #273949,0 6px 9px #16304828;padding:9px 13px}
+button{pointer-events:auto;cursor:pointer;min-height:44px}button:active{transform:translateY(2px);box-shadow:0 1px #273949}button:hover{filter:brightness(1.05)}
+small{display:block;color:#476278;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px}
+img{vertical-align:middle;width:30px;height:21px}b{display:inline-block;white-space:nowrap;margin-right:4px}
+nav button{white-space:nowrap}
+dialog{width:min(416px,94vw);max-height:86dvh;color:inherit;padding:18px;border:2px solid #243f5a;border-radius:16px;background:#fff9ea;box-shadow:0 5px #243f5a}dialog::backdrop{background:#082c4d80}dialog:focus{outline:none}h2{margin:4px 0 16px}p{font-weight:500;font-size:14px;line-height:1.5}#close{float:right;padding:5px 13px;font-size:20px}#list button{width:100%;margin:5px 0;text-align:left;font-size:15px;background:#ffcf5a}#list button:disabled{background:#e1edf1;cursor:default;box-shadow:none;border-color:#a1b6c4}#list span{float:right}#list small{letter-spacing:0;text-transform:none;font-size:13px;margin:3px 0 0}
+@media(max-width:600px),(max-height:520px){button{padding:7px 9px;font-size:13px}img{width:23px;height:17px}}
+.market-booth{border-top:1px solid #abbac3;padding:12px 0}
+.market-booth h3{display:flex;justify-content:space-between;font-size:16px;margin:0 0 6px}
+.market-booth strong{color:#23604c}
+.market-row{display:flex;align-items:center;gap:5px;padding:4px 0;font-size:14px;flex-wrap:wrap}
+.market-row b{margin-left:auto}
+#list button.remove-site{background:#ffc2a6}
+#list .market-row small{margin:0;color:#526579;font-weight:500}
+.mix{display:block;margin:21px 0}
+.mix output{float:right;font-variant-numeric:tabular-nums}
+.mix input{display:block;width:100%;height:32px;margin:4px 0;accent-color:#237679;cursor:pointer}
+#list .reserve-row{display:grid;grid-template-columns:1fr 76px 68px;align-items:center;gap:6px;padding:7px 0;border-top:1px solid #b3bec2}
+.reserve-row input[type=number]{min-width:0;width:100%;height:41px;padding:5px;border:1px solid #7091a8;border-radius:6px;font:inherit;font-size:16px;user-select:text;-webkit-user-select:text}
+.reserve-row label{display:flex;align-items:center;gap:4px;font-size:13px;min-height:43px}
+.reserve-row input[type=checkbox]{width:19px;height:19px;accent-color:#206551}
+.reserve-row strong{font-size:13px}
+#list .reserve-row small{font-size:11px}
+@media(max-width:600px){nav button{padding:6px 7px}}
+#list .danger{background:#ab3627;color:white;text-align:center}
+</style>
+<link rel="stylesheet" href="village.css">
+<link rel="stylesheet" href="industry.css">
+<link rel="stylesheet" href="settlements.css">
+<link rel="stylesheet" href="street.css">
+<link rel="stylesheet" href="menus.css">
+<link rel="stylesheet" href="hud.css">
+<link rel="stylesheet" href="rail.css">
+<link rel="stylesheet" href="town-planner.css">
+<link rel="stylesheet" href="expedition.css">
+<link rel="stylesheet" href="trail-atlas.css">
+<link rel="stylesheet" href="wilderness.css">
+<link rel="stylesheet" href="geography.css">
+<link rel="stylesheet" href="trade.css">
+<link rel="stylesheet" href="ruins.css">
+<link rel="stylesheet" href="threats.css">
+<canvas tabindex="-1" aria-label="Frostpost trading camp. Move with WASD, arrows, or drag. Press Space to interact or tap a destination."></canvas>
+<header>
+<div class="hud-wallet"><output id="money" aria-label="Balance"><span class="hud-value"></span></output><button id="reserves" class="hud-chip"><span class="hud-label">Reserves</span> <span class="hud-badge" hidden></span></button><button id="settings" class="hud-chip"><span class="hud-label">Settings</span></button></div>
+<div class="hud-center"><button id="goal"><span class="hud-body"><span class="hud-label hud-hint"></span> <span class="hud-goal"></span></span><span class="hud-chevron" aria-hidden="true">›</span></button>
+<button id="climate" aria-label="Time and furnace"><span class="hud-day"></span> <span class="hud-clock"></span> <span class="hud-fuel"><span></span></span></button>
+<button id="hazard" hidden></button></div>
+<nav class="hud-side" aria-label="Explore">
+<button id="travel" class="hud-tile"><span class="hud-label">Travel</span></button>
+<button id="wilderness" class="hud-tile"><span class="hud-label">Wilderness</span></button>
+</nav>
+</header>
+<footer>
+<div id="tip" hidden></div>
+<button id="pack" aria-label="Pack and depot"><span class="hud-body"><span class="hud-label">Pack · Depot ›</span><span class="hud-items"></span></span></button>
+<nav aria-label="Camp actions">
+<button id="town" class="hud-tile" aria-label="Town and construction"><span class="hud-label">Town</span><span class="hud-badge"></span></button>
+<button id="market" class="hud-tile"><span class="hud-label">Market</span><span class="hud-badge" hidden>!</span></button>
+<button id="axe" class="hud-tile"><span class="hud-label">Tools</span> <span class="hud-badge"></span></button>
+</nav>
+</footer>
+<aside id="viewfinder"></aside>
+<div id="travelHud" hidden></div>
+<dialog tabindex="-1" aria-labelledby="menu-title"><button id="close" aria-label="Close">×</button><h2 id="menu-title"></h2><div id="list"></div></dialog>
+<script src="industry.js"></script><script src="wilderness.js"></script><script src="camp.js"></script><script src="heating.js"></script><script src="village.js"></script><script src="freight.js"></script><script src="sound.js"></script>
+<script src="layout.js"></script><script src="streets.js"></script><script src="railway.js"></script><script src="settlements.js"></script><script src="performance.js"></script>
+<script src="geography.js"></script><script src="trade.js"></script><script src="ruins.js"></script>
+<script src="expedition.js"></script><script src="frontier.js"></script>
+<script src="defense.js"></script><script src="threats.js"></script><script src="weather.js"></script>
+<script src="game.js"></script><script src="art.js"></script><script src="people.js"></script><script src="structures.js"></script><script src="construction.js"></script><script src="cargo.js"></script><script src="village-art.js"></script><script src="village-ui.js"></script><script src="industry-art.js"></script><script src="industry-ui.js"></script><script src="camera.js"></script><script src="firelight.js"></script>
+<script src="layout-ui.js"></script><script src="building-ui.js"></script>
+<script src="street-ui.js"></script><script src="street-art.js"></script>
+<script src="illustrations.js"></script>
+<script src="terrain.js"></script>
+<script src="rail-art.js"></script><script src="rail-ui.js"></script>
+<script src="journey-art.js"></script><script src="settlement-map.js"></script><script src="settlement-ui.js"></script>
+<script src="trail-art.js"></script><script src="trail-atlas.js"></script><script src="expedition-ui.js"></script>
+<script src="wilderness-art.js"></script><script src="wilderness-ui.js"></script>
+<script src="geography-ui.js"></script><script src="trade-ui.js"></script><script src="ruins-ui.js"></script>
+<script src="defense-ui.js"></script><script src="threats-ui.js"></script>
+<script src="renderer.js"></script>
+<script src="town-planner.js"></script>
+</html>

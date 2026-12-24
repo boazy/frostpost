@@ -1,0 +1,114 @@
+/* Wilderness outposts (wilderness-ui.js), scoped under #list .wild. */
+dialog:has(>#list>.wild){width:min(560px,96vw);max-height:92dvh;padding:14px 16px 12px}
+dialog:has(>#list>.wild) h2{margin:2px 0 8px}
+#list:has(>.wild)>p{margin:0 0 10px;font-size:13px;line-height:1.45;color:#3a5468}
+#list:has(>.wild)>p:empty{display:none}
+#list .wild nav.wild-scopes{display:grid;grid-template-columns:1fr 1fr}
+#list .wild nav.wild-scopes button{min-height:44px;text-align:center}
+#list .wild span{float:none}
+#list .wild small{display:block}
+#list .wild{display:flex;flex-direction:column;gap:10px;clear:both}
+
+/* Survey toolbar: map area toggle and a site picker grouped near/remote. */
+#list .wild-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#list .wild-scopes{display:flex;flex:none;border:2px solid #273949;border-radius:10px;overflow:hidden;box-shadow:0 2px #273949}
+#list button.wild-scope{width:auto;min-height:40px;margin:0;padding:4px 11px;border:0;border-radius:0;box-shadow:none;background:#fffdf6;font-size:14px;font-weight:700;color:#3f5a6f;white-space:nowrap}
+#list button.wild-scope+button.wild-scope{border-left:2px solid #273949}
+#list button.wild-scope b{margin:0 0 0 2px;font-variant-numeric:tabular-nums;color:#5d7486}
+#list button.wild-scope[aria-pressed="true"]{background:#ffcf5a;color:#1d3446}
+#list button.wild-scope[aria-pressed="true"] b{color:#1d3446}
+#list button.wild-scope:active{transform:none}
+#list button.wild-scope:focus-visible{outline:3px solid #1f7fc0;outline-offset:-3px}
+#list .wild-pick{flex:1 1 150px;min-width:0;min-height:44px;margin:0;padding:6px 30px 6px 10px;font:inherit;font-size:14px;font-weight:600;color:#1d3446;text-overflow:ellipsis;cursor:pointer;
+  appearance:none;-webkit-appearance:none;border:2px solid #273949;border-radius:10px;box-shadow:0 2px #273949;
+  background:#fffdf6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23273949' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center/12px 8px}
+#list .wild-pick:focus-visible{outline:3px solid #1f7fc0;outline-offset:2px}
+
+/* Survey map: an SVG backdrop with HTML pins at the same percentages. */
+#list .wild-map{position:relative;width:min(100%,max(410px,calc(46dvh*var(--ratio))));aspect-ratio:var(--ratio);margin:0 auto;border:2px solid #273949;border-radius:14px;overflow:hidden;
+  background:radial-gradient(circle at 30% 25%,#ffffffb0 0 8%,transparent 9%) 0 0/46px 40px,radial-gradient(ellipse at 50% 45%,#f4fbfd,#d9ebf0 55%,#b7d3dd);box-shadow:0 3px #273949}
+#list .wild-map.wide{background:radial-gradient(circle at 30% 25%,#ffffff90 0 7%,transparent 8%) 0 0/34px 30px,#a9c4cf}
+#list .wild-map svg{position:absolute;inset:0;width:100%;height:100%}
+.wild-land{fill:#eef7fa;stroke:#86a6b6;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.wild-ring{fill:#ffffff8c;stroke:#5f7d90;stroke-width:1.5;stroke-dasharray:2 5;vector-effect:non-scaling-stroke}
+/* Trails and reach show for outposts and the selected site only. */
+.wild-trail{display:none;fill:none;stroke:#7f9aab;stroke-width:2;stroke-dasharray:5 6;vector-effect:non-scaling-stroke}
+.wild-reach{display:none;fill:#ffffff70;stroke:#7f9aab;stroke-width:1.5;stroke-dasharray:4 4;vector-effect:non-scaling-stroke}
+.wild-trail.built,.wild-trail.picked,.wild-reach.built,.wild-reach.picked{display:inline}
+.wild-reach.built{fill:#4d958130;stroke:#3f7d6b;stroke-dasharray:none}
+.wild-trail.picked{stroke:#1f7fc0}
+.wild-reach.picked{fill:#ffe9a866;stroke:#1f7fc0;stroke-width:2}
+.wild-town-zone{fill:#e8c99a66;stroke:#a8845b;stroke-width:1.5;vector-effect:non-scaling-stroke}
+#list .wild-town{position:absolute;transform:translate(-50%,-62%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
+#list .wild-town .game-art{width:46px;height:46px}
+#list .wild-map.wide .wild-town{transform:translate(-50%,-50%)}
+#list .wild-map.wide .wild-town .game-art{width:18px;height:18px}
+#list .wild-map.wide .wild-town span{display:none}
+#list .wild-town span,#list .wild-pin-name{font-size:11px;font-weight:700;line-height:1.1;color:#1d3446;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff}
+#list .wild-town span{white-space:nowrap}
+#list .wild-you{position:absolute;z-index:3;width:12px;height:12px;transform:translate(-50%,-50%);border-radius:50%;background:#ce5d41;border:2px solid #fff;box-shadow:0 0 0 2px #273949;pointer-events:none}
+#list .wild-you.off{width:9px;height:9px;opacity:.8}
+
+/* Each pin button is its art circle, centred on the site; the name hangs above or below. */
+#list button.wild-pin{position:absolute;display:block;width:auto;min-height:0;margin:0;padding:0;background:none;border:0;border-radius:50%;box-shadow:none;transform:translate(-50%,-50%);text-align:center}
+#list button.wild-pin:active{transform:translate(-50%,-44%)}
+#list .wild-pin-art{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fffdf6;border:2px solid #718d9c;box-shadow:0 2px #4f6b7c}
+#list .wild-pin.far .wild-pin-art{border-color:#4c5f93;background:#eef1fb;box-shadow:0 2px #3c4c78}
+#list .wild-pin.built .wild-pin-art{border-color:#3f7d6b;background:#e3f5ec;box-shadow:0 2px #2f5f51}
+#list .wild-pin-art .game-art{width:86%;height:86%}
+#list .wild-map.wide .wild-pin-art{width:36px;height:36px}
+#list .wild-pin.dot .wild-pin-art{width:26px;height:26px;border-width:1.5px;box-shadow:0 1px #4f6b7c}
+#list .wild-pin.dot::before{content:'';position:absolute;inset:-4px;border-radius:50%}
+#list .wild-pin-name{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:1px;width:max-content;max-width:88px;
+  overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+#list .wild-pin.name-up .wild-pin-name{top:auto;bottom:100%;margin:0 0 1px}
+#list .wild-pin[aria-pressed="true"]{z-index:2}
+#list .wild-pin[aria-pressed="true"] .wild-pin-art{border:3px solid #1f7fc0;background:#ffe9a8;box-shadow:0 0 0 3px #ffffffc0,0 2px #273949}
+#list .wild-pin[aria-pressed="true"] .wild-pin-name{color:#0f4f7b}
+#list .wild-pin:focus-visible{outline:3px solid #1f7fc0;outline-offset:2px}
+
+/* Selected site card and detail sections. */
+#list .wild-card{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:12px;background:linear-gradient(120deg,#cce6ef,#eaf4f3 70%);border:1px solid #a7c7d1}
+#list .wild-card.far{background:linear-gradient(120deg,#d3dbf1,#ecf0f8 70%);border-color:#adb8d8}
+#list .wild-head{display:flex;align-items:center;gap:10px}
+#list .wild-head>.game-art{width:64px;height:60px;flex:none}
+#list .wild-head strong{font-size:17px;color:#185c4b}
+#list .wild-tag{display:inline-block;margin-left:2px;padding:0 7px;border-radius:9px;font-size:10px;font-weight:700;line-height:17px;letter-spacing:.8px;text-transform:uppercase;vertical-align:2px;background:#fffdf6;border:1px solid #8fb0bf;color:#3f6a7c}
+#list .wild-card.far .wild-tag{border-color:#7f8fbf;color:#3c4c78}
+#list .wild-head small{font-size:12px;line-height:1.4;color:#41596a}
+#list .wild-chips{display:flex;flex-wrap:wrap;gap:5px}
+#list .wild-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:11px;background:#fffdf6;border:1px solid #b4c9d3;font-size:12px;line-height:20px;color:#3f5a6f;white-space:nowrap}
+#list .wild-chip img{width:16px;height:16px}
+#list .wild-chip b{color:#1d3446;font-variant-numeric:tabular-nums}
+#list .wild-sec{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px}
+#list .wild-sec:empty{display:none}
+#list .wild-sec h3{grid-column:1/-1;margin:2px 0 0;padding-bottom:3px;border-bottom:2px solid #273949;font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:#3f5a6f}
+#list .wild-sec button.art-action{margin:0}
+#list .wild-sec .action-art img{width:88%;height:88%}
+#list .wild-info{display:flex;align-items:center;gap:10px;padding:6px 10px 6px 6px;min-height:56px;font-size:14px;line-height:1.25;border-radius:12px;background:#e3f5ec;border:1.5px dashed #3f7d6b}
+#list .wild-info .action-art{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:9px;background:#fffdf6}
+#list .wild-info small{font-size:12px;color:#41596a}
+#list .wild-status{margin:0;padding:7px 11px;border-radius:10px;font-size:13px;line-height:1.4;background:#d7f2e5;color:#22684b;border:1px solid #8cc9ad}
+#list .wild-status.failed{background:#ffe3d3;color:#8d3a1c;border-color:#e0a184}
+#list .wild-note{margin:0;font-size:13px;line-height:1.45;color:#4b6172}
+
+/* Phone sizes match wildRoom in wilderness-ui.js, which keeps pins and names apart at 320px. */
+@media (max-width:480px){
+  dialog:has(>#list>.wild){padding:11px}
+  #list .wild-bar{gap:5px}
+  #list button.wild-scope{padding:4px 9px;font-size:13px}
+  /* 16px stops iOS from zooming the page when the picker opens. */
+  #list .wild-pick{font-size:16px;padding-left:8px}
+  #list .wild-map{width:100%;aspect-ratio:1.24}
+  #list .wild-pin-art{width:34px;height:34px}
+  #list .wild-map.wide .wild-pin-art{width:28px;height:28px}
+  #list .wild-pin.dot .wild-pin-art{width:20px;height:20px;border-width:1.5px}
+  #list .wild-town .game-art{width:34px;height:34px}
+  #list .wild-map.wide .wild-town .game-art{width:14px;height:14px}
+  #list .wild-town span,#list .wild-pin-name{font-size:10px}
+  #list .wild-pin-name{max-width:64px;text-wrap:balance}
+  #list .wild-sec{grid-template-columns:1fr}
+  #list .wild-sec button.art-action,#list .wild-info{min-height:48px;font-size:13px;gap:8px}
+  #list .wild-sec .action-art,#list .wild-info .action-art{width:38px;height:38px}
+  #list .wild-head>.game-art{width:52px;height:50px}
+}

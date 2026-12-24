@@ -1,0 +1,85 @@
+/* Illustrated controls keep their text and prices in the document, not in the art. */
+.game-art{object-fit:contain;vertical-align:middle;pointer-events:none}
+dialog:has(.menu-intro),dialog:has(.market-booth){width:min(470px,95vw)}
+dialog:has(.menu-intro,.market-booth) h2{font-size:21px;line-height:1.2;margin:6px 0 12px;letter-spacing:-.4px}
+#list:has(.market-booth)>p,.menu-intro p{font-size:13px;line-height:1.4;color:#41596a;margin:0 0 12px}
+.menu-intro{display:flex;align-items:center;gap:12px;clear:both;padding:6px 10px;border-radius:12px;background:linear-gradient(120deg,#cce6ef,#eaf4f3 70%);border:1px solid #a7c7d1;margin-bottom:12px}
+.menu-intro p{margin:0;min-width:0}
+.menu-intro strong{color:#185c4b;font-size:16px}
+.menu-intro>.game-art{width:90px;height:82px;flex:none;filter:drop-shadow(0 3px 1px #21415d20)}
+#list .menu-section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 12px;clear:both}
+#list .menu-section:empty{display:none}
+#list .menu-section h3{grid-column:1/-1;margin:5px 0 0;text-transform:uppercase;color:#49657a;font-size:11px;letter-spacing:1.4px}
+#list button.art-action{display:flex;align-items:center;gap:10px;padding:6px 10px 6px 6px;min-height:56px;font-size:14px;line-height:1.25;background:#fffdf6;border:1.5px solid #718d9c;box-shadow:0 2px #7591a2;margin:0 0 9px;border-radius:12px}
+#list .menu-section button.art-action{margin:0}
+#list button.art-action:enabled:hover{border-color:#236485;background:#e7f5fb}
+#list button.art-action:disabled{background:#e7edf0;color:#536574;border-color:#bbcbd3;box-shadow:none}
+#list button.art-action:disabled .action-art{filter:saturate(.55)}
+#list button.art-action:focus-visible{outline:3px solid #1f7fc0;outline-offset:2px}
+#list .art-action .action-art{display:grid;grid-template:100% / 100%;place-items:center;float:none;flex:none;width:46px;height:46px;background:#e1eef1;border-radius:9px}
+#list .action-art img{width:88%;height:88%;object-fit:contain;min-width:0;min-height:0}
+#list .art-action .action-copy{display:block;float:none;flex:1;min-width:0;overflow-wrap:anywhere}
+#list .action-copy small{font-size:12px;font-weight:500;line-height:1.35;margin-top:3px;color:#465f73}
+#list .action-copy>span{display:inline-block;background:#ffe096;border:1px solid #daa042;border-radius:8px;padding:2px 6px;color:#673e0b;line-height:1.1;font-size:13px;font-variant-numeric:tabular-nums;margin-left:5px}
+.settings-divider{border:0;border-top:1px solid #b3c5ce;margin:14px 0 18px}
+#list .build-list[hidden]{display:none}
+#list .vg .menu-section{margin:0}
+#list .build-shortcuts button.art-action{background:#e9f3f5;border-color:#8ba8b6}
+#list .build-shortcuts button:first-child{background:#c6edda;border-color:#467966}
+#list .build-shortcuts .action-art{background:transparent}
+#list .vg .build-list .action-copy>span{float:right}
+#list .vg[data-vg-view=build] .building-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#list .vg .building-filter{min-height:42px}
+#list .vg .building-filter:disabled{color:#688093;background:#e9edeb}
+#list .build-list .action-art{width:68px;height:66px;background:linear-gradient(#c4e1ef,#edf4f5 70%)}
+#list .build-list .game-art{width:100%;height:100%}
+@media(min-width:561px){
+  #list .build-shortcuts{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  #list .build-shortcuts button.art-action{flex-direction:column;text-align:center;gap:2px;font-size:13px;padding:6px;min-height:0}
+  #list .build-shortcuts .action-art{height:34px}
+}
+@media(min-width:561px) and (max-height:520px){
+  #list .build-shortcuts button.art-action{flex-direction:row;justify-content:center;font-size:12px;min-height:44px;padding:3px}
+  #list .build-shortcuts .action-art{width:27px}
+  #list .build-shortcuts .action-copy{flex:0 1 auto}
+}
+#list button.remove-site{background:#ffddc6;border-color:#be6a43;box-shadow:0 2px #ad5832}
+#list button.remove-site:enabled:hover{background:#ffcfb1;border-color:#a6471c}
+#list .remove-site .action-art{background:#fff1d9}
+#list .market-booth{padding:8px 0 12px}
+#list .market-booth h3{align-items:center;justify-content:flex-start;gap:8px;font-size:15px;margin:0 0 4px}
+#list .market-booth h3 img{width:56px;height:45px}
+#list .market-booth strong{margin-left:auto;font-size:14px}
+#list .market-row{font-size:13px;font-weight:550;padding:2px 0}
+#list .market-row img{width:38px;height:26px}
+#list .market-row small{font-size:11px}
+#list .visitors{display:flex;gap:5px;flex-wrap:wrap}
+#list .visitors small{display:flex;align-items:center;gap:3px;padding:3px 6px;background:#e5f0ef;border-radius:7px;font-size:11px}
+#list .visitors img{height:31px;width:auto;max-width:54px}
+#list .reserve-row strong img{width:38px;height:26px}
+#list .reserve-row strong{font-size:12px}
+#list .reserve-row small{font-size:11px;font-weight:500}
+#list .reserve-row input[type=number]{user-select:text;-webkit-user-select:text}
+#list .in .in-row:has(.game-art){display:flex;align-items:center;gap:10px;background:#fffdf6;border:1.5px solid #718d9c;box-shadow:0 2px #7591a2;padding:5px 9px 5px 5px;margin-bottom:3px}
+#list .in .in-row>.game-art{width:73px;height:72px;flex:none;background:linear-gradient(#c4e1ef,#edf4f5 70%);border-radius:9px}
+#list .in-copy{flex:1;min-width:0;text-align:left}
+#list .in .in-name{font-size:14px}
+#list .in .in-row small{font-size:12px;font-weight:500}
+#list .in .in-top{flex-wrap:wrap;gap:5px}
+#list .in .in-flow{gap:2px}
+#list .in .in-step img{width:26px;height:19px}
+@media(max-width:560px){
+  dialog:has(.menu-intro,.market-booth){padding:12px}
+  #list .build-list .art-action{display:grid;grid-template-rows:66px 1fr;grid-template-columns:100%;align-items:start;gap:5px;padding:5px 6px 8px;font-size:13px}
+  #list .build-list .action-art{width:100%;height:66px}
+  #list .build-list .action-copy>span{font-size:12px;padding:2px 4px}
+  #list .build-list .action-copy small{font-size:11px}
+  #list .build-shortcuts button.art-action{gap:4px;font-size:13px;padding:5px}
+  #list .build-shortcuts button:last-child{grid-column:1/-1;min-height:44px}
+  #list .build-shortcuts .action-art,#list .stock-grid .action-art{width:34px;height:34px}
+  #list .stock-grid button.art-action{font-size:12px;gap:5px;padding:5px}
+  #list .stock-grid small,#list .build-shortcuts small{font-size:11px}
+  .menu-intro{gap:7px;padding:5px}
+  .menu-intro>.game-art{width:72px;height:72px}
+  #list .in .in-row>.game-art{width:61px;height:64px}
+}

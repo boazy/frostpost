@@ -1,0 +1,8 @@
+#list .menu-section.threats>p{grid-column:1/-1;margin:0}
+#list .menu-section.threats>button.art-action{grid-column:1/-1}
+#list .threat-row{display:flex;align-items:center;gap:10px;padding:6px 10px 6px 6px;min-height:56px;font-size:14px;line-height:1.25;background:#f3f7f8;border:1.5px solid #bbcbd3;border-radius:12px}
+#list .threat-row .action-art{display:grid;place-items:center;float:none;flex:none;width:46px;height:46px;background:#e1eef1;border-radius:9px}
+#list .threat-row .action-copy{display:block;float:none;flex:1;min-width:0;overflow-wrap:anywhere}
+#list .threat-row small{display:block}
+#list .threat-log{font-size:12px;color:#465f73}
+@media (max-width:520px){#list .threat-row{grid-column:1/-1}}

@@ -1,0 +1,148 @@
+/* Trading post (trade-ui.js), scoped under #list .trade to outrank the page's #list button, span, small and img rules. */
+dialog:has(>#list>.trade){width:min(580px,96vw);max-height:92dvh;padding:14px 16px 12px}
+dialog:has(>#list>.trade) h2{margin:2px 0 6px}
+#list:has(>.trade)>p{margin:0 0 10px;font-size:13px;line-height:1.45;color:#3a5468}
+#list .trade{display:flex;flex-direction:column;gap:10px;--ink:#273949;--card:#fffdf6}
+#list .trade span{float:none}
+#list .trade small{display:block;margin:2px 0 0;font-size:12px;font-weight:500;line-height:1.35;color:#4b6376}
+#list .trade b{margin:0}
+#list .trade img{width:26px;height:18px}
+#list .trade .game-art{width:100%;height:100%}
+
+/* Header: guild standing, relic purse and cash. */
+#list .trade-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:9px 11px;border:2px solid var(--ink);border-radius:14px;box-shadow:0 3px var(--ink);
+  background:linear-gradient(115deg,#2f4a63,#3d6378 60%,#4b7a7e);color:#fff9ea}
+#list .trade-standing{flex:1 1 180px;min-width:0}
+#list .trade-standing b{font-size:16px;letter-spacing:.2px;color:#ffd977}
+#list .trade-standing small{color:#d7e7ee}
+#list .trade-head .trade-bar{margin-top:5px;background:#18304380;border-color:#0f2232}
+#list .trade-head .trade-bar i{background:linear-gradient(90deg,#ffbf45,#ffe39a)}
+#list .trade-relics{display:flex;align-items:center;gap:6px}
+#list .trade-relic{display:flex;align-items:center;gap:2px;padding:2px 8px 2px 2px;border-radius:999px;background:#fff9ea;color:var(--ink);box-shadow:inset 0 0 0 1.5px #0f223260}
+#list .trade-relic .game-art{width:28px;height:28px}
+#list .trade-relic b{font-size:14px;font-variant-numeric:tabular-nums}
+#list .trade-cash{padding:4px 9px;border-radius:999px;background:#ffcf5a;color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+
+/* Progress bars. */
+#list .trade-bar{display:block;height:7px;border:1.5px solid #4f6b7c;border-radius:999px;background:#e2ecf0;overflow:hidden;margin-top:4px}
+#list .trade-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#4d9581,#8bd0a4);transition:width .25s}
+#list .trade-bar.big{height:11px;margin:7px 0 2px}
+
+/* News ticker and log. */
+#list .trade-news{list-style:none;margin:0;padding:7px 10px;border-radius:12px;background:#fff4cf;border:1.5px dashed #c89a3c;display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:600;color:#3b3220}
+#list .trade-news li{display:flex;align-items:baseline;gap:8px}
+#list .trade-news small{flex:none;margin:0;font-size:11px;color:#8a6a2a}
+#list .trade-news.log{background:#f1f6f8;border-color:#9fb5c1;color:#2e4556}
+#list .trade-news.log small{color:#5d7486}
+
+/* Tabs. */
+#list .trade-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid var(--ink);border-radius:12px;overflow:hidden;box-shadow:0 2px var(--ink)}
+#list button.trade-tab{width:auto;min-height:42px;margin:0;padding:4px 6px;border:0;border-radius:0;box-shadow:none;background:var(--card);font-size:14px;font-weight:700;color:#3f5a6f;text-align:center;white-space:nowrap}
+#list button.trade-tab+button.trade-tab{border-left:2px solid var(--ink)}
+#list button.trade-tab b{margin-left:4px;padding:0 5px;border-radius:999px;background:#dce8ee;font-size:11px;color:#3f5a6f;vertical-align:1px}
+#list button.trade-tab[aria-pressed="true"]{background:#ffcf5a;color:#1d3446}
+#list button.trade-tab[aria-pressed="true"] b{background:#fff2c2;color:#1d3446}
+#list button.trade-tab:active{transform:none}
+#list button.trade-tab:focus-visible{outline:3px solid #1f7fc0;outline-offset:-3px}
+
+/* Trader card: portrait on a tinted awning. */
+#list .trade-card{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 6px;border:2px solid var(--ink);border-radius:14px;box-shadow:0 3px var(--ink);
+  background:repeating-linear-gradient(90deg,var(--tint-a) 0 22px,var(--tint-b) 22px 44px) top/100% 9px no-repeat,linear-gradient(180deg,#fffaf0,#f3ead8);padding-top:15px;--tint-a:#9fb5c1;--tint-b:#d7e3e9}
+#list .trade-card.trade-k0{--tint-a:#d9673f;--tint-b:#f2a65a}
+#list .trade-card.trade-k1{--tint-a:#5263b5;--tint-b:#8fb4ea}
+#list .trade-card.trade-k2{--tint-a:#4f8a77;--tint-b:#a9cfb0}
+#list .trade-card.quiet{filter:saturate(.75)}
+#list .trade-portrait{flex:none;width:120px;height:92px;filter:drop-shadow(0 3px 1px #21415d22)}
+#list .trade-who{min-width:0;flex:1}
+#list .trade-who>b{font-size:16px;white-space:normal;color:#1d3446}
+#list .trade-who q{display:block;margin-top:5px;font-size:13px;font-style:italic;line-height:1.35;color:#5a4a37}
+#list .trade-wants{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin-top:5px;font-size:12px;font-weight:700;color:#4b6376}
+
+/* Sections and rows. */
+#list .trade-sec{display:flex;flex-direction:column;gap:6px}
+#list .trade-sec h3{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:4px 0 0;text-transform:uppercase;color:#49657a;font-size:11px;letter-spacing:1.4px}
+#list .trade-sec h3 small{margin:0;text-transform:none;letter-spacing:0;font-size:12px;color:#6a8193}
+#list .trade-empty{margin:0;font-size:13px;color:#5d7486}
+#list .trade-row{display:grid;grid-template-columns:42px minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:6px 8px 6px 6px;border:1.5px solid #9fb5c1;border-radius:12px;background:var(--card)}
+#list .trade-art{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:#e1eef1}
+#list .trade-art img{width:34px;height:24px}
+#list .trade-art .game-art{width:92%;height:92%}
+#list .trade-copy{min-width:0}
+#list .trade-copy>b{display:block;white-space:normal;font-size:14px;color:#1d3446}
+#list .trade-row>.trade-price{grid-column:3}
+#list .trade-row>.trade-acts{grid-column:4}
+#list .trade-price{text-align:right;font-size:16px;font-weight:800;color:#185c4b;font-variant-numeric:tabular-nums;line-height:1.1}
+#list .trade-price small{font-size:11px;font-weight:600;color:#5d7486}
+#list .trade-acts{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+#list .trade-acts.wide{justify-content:stretch;margin-top:4px}
+#list .trade-acts.wide button{flex:1 1 160px}
+
+/* Buttons. */
+#list button.trade-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;width:auto;min-height:38px;margin:0;padding:4px 11px;border-radius:10px;font-size:13px;font-weight:800;line-height:1.15;text-align:center;
+  background:#ffcf5a;box-shadow:0 2px var(--ink);white-space:nowrap}
+#list button.trade-btn small{display:block;margin:1px 0 0;font-size:11px;font-weight:600;color:#3f5a6f;white-space:normal}
+#list button.trade-btn:has(small){flex-direction:column;align-items:flex-start;text-align:left;white-space:normal}
+#list button.trade-btn .game-art{width:20px;height:20px}
+#list button.trade-btn.alt{background:#fffdf6}
+#list button.trade-btn.on{background:#bfe6cf}
+#list button.trade-btn.gold{background:linear-gradient(180deg,#ffe08a,#f3b23f)}
+#list button.trade-btn.danger{background:#ffd6c4;color:#7a2b18}
+#list button.trade-btn:disabled{background:#e4ecf0;color:#7a8d9b;border-color:#b6c7d1;box-shadow:none}
+#list button.trade-btn:disabled .game-art{filter:grayscale(.7);opacity:.7}
+#list button.trade-btn:focus-visible{outline:3px solid #1f7fc0;outline-offset:2px}
+
+/* Chips. */
+#list .trade-chip{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;background:#e5eef2;border:1.5px solid #9fb5c1;font-size:12px;font-weight:800;color:#2e4556;white-space:nowrap;font-variant-numeric:tabular-nums}
+#list .trade-chip img{width:22px;height:16px}
+#list .trade-chip .game-art{width:20px;height:20px}
+#list .trade-chip.gold{background:#fff1bf;border-color:#d1a23a;color:#5b4210}
+#list .trade-chip.safe{background:#dff3e6;border-color:#5aa77d;color:#20573a}
+#list .trade-chip.warn{background:#fff0c9;border-color:#d0a43b;color:#6a4b06}
+#list .trade-chip.urgent{background:#ffe0d4;border-color:#cc6a4b;color:#842d16;animation:trade-pulse 1.6s ease-in-out infinite}
+@keyframes trade-pulse{50%{box-shadow:0 0 0 3px #cc6a4b33}}
+#list .trade-chips,#list .trade-reward{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:6px}
+#list .trade-reward small{margin:0}
+
+/* Wholesale contracts. */
+#list .trade-contract{padding:8px 10px;border:1.5px solid #9fb5c1;border-radius:12px;background:var(--card)}
+#list .trade-contract.premium{border:2px solid #c99a2e;background:linear-gradient(160deg,#fff8de,#fffdf6 55%);box-shadow:0 2px #c99a2e66}
+#list .trade-contract-top{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:8px}
+#list .trade-terms{display:flex!important;flex-wrap:wrap;align-items:center;gap:3px}
+#list .trade-terms .game-art{width:18px;height:18px}
+#list .trade-contract .trade-acts{margin-top:7px}
+
+/* Caravan routes. */
+#list .trade-route{padding:9px 11px;border:2px solid var(--ink);border-radius:14px;box-shadow:0 3px var(--ink);background:linear-gradient(180deg,#f4fafc,#e6f0f3)}
+#list .trade-route.offer{border-width:1.5px;box-shadow:0 2px #4f6b7c;background:var(--card)}
+#list .trade-route-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#list .trade-route-top b{font-size:16px;color:#1d3446}
+#list .trade-route .trade-row{margin-top:6px}
+#list .trade-route .trade-acts{margin-top:8px}
+#list .trade-road{position:relative;height:46px;margin:8px 4px 4px;border-radius:10px;
+  background:repeating-linear-gradient(90deg,#9fb5c1 0 10px,transparent 10px 20px) center/100% 2px no-repeat,linear-gradient(180deg,#f8feff,#dcebf1)}
+#list .trade-road::before,#list .trade-road::after{content:'';position:absolute;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;border:2px solid var(--ink);background:#fff9ea}
+#list .trade-road::before{left:-4px}
+#list .trade-road::after{right:-4px;background:#ffcf5a}
+#list .trade-sled{position:absolute;top:2px;width:46px;height:40px;transform:translateX(-50%);animation:trade-bob 1s ease-in-out infinite}
+@keyframes trade-bob{50%{transform:translate(-50%,-2px)}}
+
+/* Relic cards. */
+#list .trade-relic-card{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 10px;align-items:center;padding:9px 11px;border:1.5px solid #9fb5c1;border-radius:14px;background:var(--card)}
+#list .trade-relic-card.amber{background:linear-gradient(120deg,#fff1d6,#fffdf6 60%)}
+#list .trade-relic-card.crystal{background:linear-gradient(120deg,#e3f6fb,#fffdf6 60%)}
+#list .trade-relic-card.alloy{background:linear-gradient(120deg,#e8eef3,#fffdf6 60%)}
+#list .trade-gem{position:relative;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#fff;border:2px solid var(--ink);box-shadow:0 2px var(--ink)}
+#list .trade-gem .game-art{width:46px;height:46px}
+#list .trade-gem b{position:absolute;right:-6px;bottom:-4px;min-width:22px;padding:0 5px;border-radius:999px;background:#ffcf5a;border:2px solid var(--ink);font-size:13px;text-align:center}
+#list .trade-relic-card .trade-copy>b{font-size:16px}
+#list .trade-source{color:#6a8193!important}
+#list .trade-relic-card .trade-acts{grid-column:1/-1;justify-content:flex-start}
+
+@media(max-width:480px){
+  #list .trade-row{grid-template-columns:38px minmax(0,1fr) auto}
+  #list .trade-row>.trade-acts{grid-column:1/-1;justify-content:stretch}
+  #list .trade-row .trade-acts button{flex:1}
+  #list .trade-portrait{width:92px;height:70px}
+  #list .trade-tabs button.trade-tab{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){#list .trade-chip.urgent,#list .trade-sled{animation:none}}

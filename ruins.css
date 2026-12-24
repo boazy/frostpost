@@ -1,0 +1,7 @@
+#travelHud #ruinsTasks{background:var(--gold)}
+#list .ruins-haul{list-style:none;margin:0 0 12px;padding:8px 10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;border-radius:12px;background:#fffdf6;border:1.5px solid #c7a35a;box-shadow:0 2px #d9b76f}
+#list .ruins-haul li{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink)}
+#list .ruins-haul img{width:30px;height:30px;flex:none;object-fit:contain}
+#list .ruins-haul strong{font-size:15px;color:#185c4b;font-variant-numeric:tabular-nums}
+#list .ruins-note{font-size:12px;line-height:1.4;color:var(--muted);margin:0 0 10px}
+@media(max-width:420px){#list .ruins-haul{grid-template-columns:1fr 1fr;padding:6px 8px}#list .ruins-haul img{width:24px;height:24px}}

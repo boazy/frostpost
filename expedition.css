@@ -1,0 +1,13 @@
+.trail-vitals{position:absolute;top:max(76px,calc(env(safe-area-inset-top) + 70px));left:50%;transform:translateX(-50%);display:flex;gap:4px;white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
+.trail-vitals span{background:#fff9e9ed;padding:5px 8px;border:1px solid #476579;border-radius:9px;box-shadow:0 2px #25394833}
+.trail-vitals .low{background:#ffd1af;color:#82351a}
+#travelHud #trailTasks{background:var(--gold)}
+.trail-stock{display:grid;gap:6px}
+#list .trail-load{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;padding:4px 0;border-bottom:1px solid #c3ced0}
+#list .trail-load strong{font-size:13px}
+#list .trail-load small{font-size:12px;font-weight:500}
+#list .in .trail-load button{font-size:12px;padding:6px 8px;width:auto;background:#cce5ee}
+#list .in .trail-load button:last-child{background:#ffcf5a}
+#list .in .trail-load button:disabled{background:#e7edf0;color:#637684;box-shadow:none}
+@media(max-width:520px){.trail-vitals{flex-direction:column;left:auto;right:10px;transform:none;font-size:11px}.branch-name small{font-size:10px}.trail-vitals span{padding:4px 6px}}
+@media(orientation:landscape) and (max-height:500px){.trail-vitals{top:66px;left:auto;right:10px;transform:none;flex-direction:column;font-size:11px}}

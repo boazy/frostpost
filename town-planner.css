@@ -1,0 +1,79 @@
+/* Town builder (layout-ui.js, town-planner.js). Scoped under #list to outrank the page's #list button rules. */
+dialog[open]:has(>#list>.tp){
+  --top:max(10px,env(safe-area-inset-top));--bottom:max(12px,env(safe-area-inset-bottom));
+  --left:max(10px,env(safe-area-inset-left));--right:max(10px,env(safe-area-inset-right));
+  position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;
+  margin:0;padding:0;border:0;border-radius:0;box-shadow:none;overflow:hidden
+}
+dialog:has(>#list>.tp) #close{position:absolute;z-index:5;right:var(--right);top:var(--top)}
+dialog:has(>#list>.tp) h2{position:absolute;z-index:4;top:var(--top);left:var(--left);margin:0;max-width:calc(100% - var(--left) - var(--right) - 56px);font-size:18px;line-height:1.2;background:#fff9eaf2;border:2px solid #273949;border-radius:12px;padding:9px 14px;box-shadow:0 3px #273949;pointer-events:none}
+#list:has(>.tp)>p{display:none}
+#list .tp{position:absolute;inset:0}
+#list .tp .tp-toggle{position:absolute;bottom:var(--bottom);right:var(--right);z-index:4;width:auto;margin:0}
+
+/* Map */
+#list .tp-stage{position:absolute;inset:0;overflow:clip;background:#d3ebfb;touch-action:none;cursor:grab;outline:none}
+#list .tp-stage.tp-grabbing,#list .tp-stage.tp-grabbing .tp-mark{cursor:grabbing}
+#list .tp-stage:focus-visible{box-shadow:inset 0 0 0 3px #1f7fc0}
+#list .tp-stage span{float:none}
+#list .tp-canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+#list .tp-marks{position:absolute;inset:0;pointer-events:none}
+#list .tp-stage .tp-mark{position:absolute;left:0;top:0;width:auto;min-height:0;margin:0;padding:0;border:0;border-radius:14px;background:none;box-shadow:none;pointer-events:auto;cursor:pointer;font-size:12px;text-align:center;filter:none}
+#list .tp-stage .tp-mark:disabled{background:none;border:0;cursor:default}
+#list .tp-stage .tp-mark:focus-visible{outline:3px solid #1f7fc0;outline-offset:-3px}
+#list .tp-mark:hover,#list .tp-mark:focus-visible,#list .tp-mark[aria-pressed=true]{z-index:2}
+
+/* Name tags hang under buildings; price pads sit on the lot. */
+#list .tp-tag{position:absolute;left:50%;display:flex;align-items:center;gap:5px;padding:3px 8px;white-space:nowrap;border:2px solid #273949;border-radius:9px;background:#fff9e9f0;box-shadow:0 2px #27394966;color:#203749;font-weight:800;line-height:1.15;pointer-events:none}
+#list .tp-site .tp-tag,#list .tp-fixed .tp-tag,#list .tp-booth .tp-tag{bottom:0;transform:translate(-50%,45%)}
+#list .tp-lot .tp-tag,#list .tp-claim .tp-tag{top:50%;transform:translate(-50%,-50%);pointer-events:auto}
+#list .tp-tag small{display:inline;margin:0;font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;color:#476278}
+#list .tp-lot .tp-tag{flex-direction:column;gap:2px;padding:4px 9px 5px;background:#fff4cf;border-color:#8a5a1c;box-shadow:0 3px #8a5a1c}
+#list .tp-price{padding:1px 7px;border:1.5px solid #8a5a1c;border-radius:7px;background:#ffd35c;color:#5a3608;font-size:15px;font-weight:900;font-variant-numeric:tabular-nums}
+#list .tp-price.tp-dear{background:#efe7d6;border-color:#b79c6a;color:#8a3a2a}
+#list .tp-plus{font-size:20px;line-height:1;color:#8a5a1c}
+#list .tp-name{font-size:12px}
+#list .tp-booth .tp-tag,#list .tp-fixed .tp-tag{background:#f3ead8f0}
+#list .tp-claim .tp-tag{border-style:dashed;background:#fffdf6f0}
+#list .tp-tone-clear .tp-tag{border-color:#467a66;color:#2c5a48}
+#list .tp-tone-target .tp-tag{background:#e3f2fb;border-color:#1f7fc0;box-shadow:0 3px #1f7fc0;color:#164f78}
+#list .tp-tone-swap .tp-tag{border-color:#1f7fc0}
+#list .tp-tone-moving .tp-tag{background:#1f7fc0;border-color:#164f78;color:#fff}
+#list .tp-tone-moving .tp-tag small{color:#dcefff}
+#list .tp-mark:hover .tp-tag{filter:brightness(1.06)}
+#list .tp-mark[aria-pressed=true] .tp-tag{background:#ffcf4a;border-color:#273949;box-shadow:0 3px #273949;color:#203749}
+#list .tp-mark[aria-pressed=true] .tp-tag small{color:#4a3a14}
+#list .tp-mark:focus-visible .tp-tag{outline:3px solid #1f7fc0;outline-offset:2px}
+
+/* Zoomed out: only selected or focused names, short price pads. */
+#list .tp-far .tp-mark:is(.tp-site,.tp-fixed,.tp-booth):not([aria-pressed=true]):not(:focus-visible) .tp-tag{display:none}
+#list .tp-far .tp-lot .tp-name,#list .tp-far .tp-tag small{display:none}
+#list .tp-far .tp-lot .tp-tag{padding:2px 4px}
+#list .tp-far .tp-lot:not(:hover,:focus-visible,[aria-pressed=true]) .tp-tag:has(.tp-plus){display:none}
+#list .tp-far .tp-price{font-size:12px;padding:0 4px}
+
+#list .tp-tools{position:absolute;left:var(--left);top:calc(var(--top) + 58px);z-index:3;display:flex;flex-direction:column;gap:6px}
+#list .tp-tools button{width:42px;height:42px;min-height:42px;margin:0;padding:0;font-size:20px;line-height:1;text-align:center;background:#fff9e9e8;box-shadow:0 2px #273949}
+#list .tp-tools button:focus-visible{outline:3px solid #1f7fc0;outline-offset:2px}
+#list .tp-hint{position:absolute;left:var(--left);bottom:var(--bottom);z-index:3;max-width:calc(100% - var(--left) - var(--right) - 140px);margin:0;padding:5px 8px;border-radius:8px;background:#fff9e9d9;font-size:12px;line-height:1.3;color:#3a5468;pointer-events:none}
+
+/* Selection panel */
+#list .tp-panel{position:absolute;z-index:4;right:var(--right);bottom:calc(var(--bottom) + 54px);width:min(350px,42vw);max-height:calc(100% - var(--top) - var(--bottom) - 110px);overflow:auto;overscroll-behavior:contain;padding:10px;background:#fff9ea;border:2px solid #273949;border-radius:14px;box-shadow:0 4px #273949,0 8px 20px #16304833}
+#list .tp-panel .menu-intro{margin-bottom:10px}
+#list .tp-panel .menu-intro>.game-art{width:72px;height:68px}
+#list .tp-panel .menu-section{grid-template-columns:100%}
+#list .tp-note{margin:0 0 10px;font-size:13px;line-height:1.4;color:#41596a}
+
+@media (max-width:760px) and (orientation:portrait){
+  #list .tp-panel{left:var(--left);width:auto;max-height:42dvh}
+  #list .tp-tools{flex-direction:row}
+  #list .tp-panel .menu-section{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #list .tp-panel .menu-intro>.game-art{width:60px;height:58px}
+}
+@media (max-width:420px){
+  #list .tp-panel .menu-section{grid-template-columns:100%}
+}
+@media (orientation:landscape) and (max-height:560px){
+  #list .tp-tools{flex-direction:row}
+  #list .tp-panel{width:min(42vw,310px)}
+}

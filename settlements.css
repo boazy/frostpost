@@ -1,0 +1,23 @@
+body.away>header,body.away>footer,body.away #viewfinder .vf-map,body.away .vf-toggle,body.sledding #viewfinder{display:none!important}
+body.away #viewfinder{top:max(84px,calc(env(safe-area-inset-top) + 78px))!important}
+body.away #viewfinder .vf-tools{flex-direction:column}
+#travelHud{position:fixed;inset:0;pointer-events:none;color:#243749;--paper:#fff9ea;--gold:#ffcf5a;--ice:#deeff6}
+#travelHud button{pointer-events:auto;touch-action:manipulation;padding:5px 10px;background:var(--paper);border-radius:12px}
+#travelHud button:focus-visible{outline:3px solid #137fba;outline-offset:2px}
+#travelHud button[hidden]{display:none!important}
+.branch-top,.branch-bottom{position:absolute;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));display:flex;gap:6px;align-items:center}
+.branch-top{top:max(10px,env(safe-area-inset-top));justify-content:space-between;align-items:flex-start}
+.branch-bottom{bottom:max(12px,env(safe-area-inset-bottom));flex-direction:column;gap:10px}
+.branch-name,#branchCash,.sled-heading{font-size:17px;border:2px solid #273949;box-shadow:0 3px #273949,0 6px 12px #17344c25;padding:6px 14px;background:var(--paper);border-radius:12px;text-align:center}
+#branchCash{background:var(--gold);border-radius:22px;font-variant-numeric:tabular-nums}
+.branch-name small{margin:2px 0 0;font-size:11px;letter-spacing:.06em;text-transform:none}
+.branch-bar{display:flex;gap:7px}
+#travelHud :is(.branch-bar,.branch-top) button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:66px;font-size:11px;line-height:1.2}
+#travelHud img{display:block;width:46px;height:34px;background:var(--ice);border-radius:7px;object-fit:contain}
+#travelHud #branchBuild{background:var(--gold)}
+#travelHud #branchHint{padding:7px 14px;font-size:13px;min-height:38px;background:#fff9eaf2}
+#travelHud .sled-heading{position:absolute;top:max(7%,env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:9px 24px;white-space:nowrap;font-size:clamp(17px,3vw,25px)}
+.sled-heading small{font-weight:750;letter-spacing:.13em}
+#travelHud #skipJourney{position:absolute;bottom:max(6%,env(safe-area-inset-bottom));right:max(6%,env(safe-area-inset-right));padding:8px 24px;background:var(--gold)}
+@media(max-width:480px){.branch-name,#branchCash{font-size:14px;padding:8px}.branch-top,.branch-bottom{gap:6px}#travelHud :is(.branch-bar,.branch-top) button{padding:4px 6px;min-width:60px}.branch-bar{gap:5px}#travelHud img{height:30px;width:40px}}
+@media(orientation:landscape) and (max-height:540px){.branch-bottom{flex-direction:row;justify-content:space-between;align-items:flex-end}#travelHud .sled-heading{top:4%;padding:5px 12px}#travelHud img{height:26px}}
