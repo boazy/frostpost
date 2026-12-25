@@ -174,13 +174,14 @@ function wander(s,a,dt){
   a.moving=walk(a,a.visit,54*walkingSpeed(s)*streetSpeed(s,a),dt);
   if(!a.moving){a.wait=3+a.resident%5;a.stop=((a.stop||0)+1)%9;delete a.visit}
 }
-function villageTick(s,dt,emit,clock,economy){
+function villageTick(s,dt,emit,clock,economy,offline=false){
   const town=s.village;
   if(economy&&population(s)<beds(s)){
     town.progress+=economy*arrivalRate(s);
     if(town.progress>=1)arrive(s,emit);
   }
   for(const a of town.idle){
+    if(offline&&!a.arriving&&!a.returning)continue;
     const travel=movementStep(s,a,clock,dt);
     if(!travel)continue;
     if(a.returning)returnToTown(s,a,travel);

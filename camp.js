@@ -495,7 +495,28 @@ function roadWalk(s,a,b,speed,dt,stop=0){
   const moved=walk(a,next,speed*streetSpeed(s,a),dt,next===b?stop:0);
   return moved||next!==b;
 }
+// Deep inside a palisade with no uncut tree, sapling or den, nothing can
+// block a step: a tree outside is 19 units wide, and a bear stays within a
+// 58-unit charge of a home outside the wall, blocking 26 around it. The scan
+// for inner sites reruns only when a wall moves; until then, only the last
+// remaining site is rechecked.
+const clearTowns=new WeakMap(),interiorMargin=96;
+function interiorClear(s,p){
+  const left=west(s),right=east(s),top=north(s),bottom=south(s);
+  if(p.x<left+interiorMargin||p.x>right-interiorMargin||p.y<top+interiorMargin||p.y>bottom-interiorMargin)return false;
+  let town=clearTowns.get(s);
+  if(!town||town.left!==left||town.right!==right||town.top!==top||town.bottom!==bottom){
+    const standing=[];
+    for(const k of [0,1])for(const n of byKind[k])if(s.timers[n.slot]!==-1&&inside(s,n))standing.push(n.slot);
+    town={left,right,top,bottom,standing};
+    clearTowns.set(s,town);
+  }
+  const standing=town.standing;
+  while(standing.length&&s.timers[standing.at(-1)]===-1)standing.pop();
+  return !standing.length;
+}
 function obstruction(s,a,p){
+  if(interiorClear(s,p))return;
   prepareArea(p.x,p.y,bearReach+26);
   // A saved character already touching a trunk must still be able to back out.
   const closer=(n,r)=>{
@@ -1089,17 +1110,19 @@ function tick(s,dt,emit,preferred,clock,away=!!s.visiting){
   if(!away)playerActions(s,dt,emit,preferred);
   if(townDt)customers(s,townDt,emit,away||preferred===depot,clock);
 }
-function townStep(s,dt,emit,clock,away){
+function townStep(s,dt,emit,clock,away,offline=null){
   const decide=!clock||clock.step%12===2;
   const economy=clock?clock.step%12===0?12*playerStep:0:dt;
   if(economy){
-    winterTick(s,economy,away);
-    if(!s.weather.severity)threatTick(s,economy,emit,away);
+    if(!offline){
+      winterTick(s,economy,away);
+      if(!s.weather.severity)threatTick(s,economy,emit,away);
+    }
     advanceClimate(s,economy);
     geoTick(s,economy);
-    traderTick(s,economy);
+    traderTick(s,economy,!!offline);
   }
-  roam(s,dt,clock,away);
+  if(!offline)roam(s,dt,clock,away);
   if(economy)for(const p of ponds){
     const pool=s.fish[p.slot];
     if(pool.count<pondCapacity){
@@ -1107,11 +1130,14 @@ function townStep(s,dt,emit,clock,away){
       if(pool.refill>=4){pool.count++;pool.refill-=4}
     }
   }
-  villageTick(s,dt,emit,clock,economy);
+  villageTick(s,dt,emit,clock,economy,!!offline);
   claimedSites.clear();
   for(const w of s.workers)if(w.k<3&&!w.returning){
     if(w.outpost)runWildWorker(s,w,dt,emit,claimedSites,decide);
-    else runGatherer(s,w,dt,emit,claimedSites,decide);
+    else if(!offline||!(offline.idle.get(w)>offline.now)){
+      runGatherer(s,w,dt,emit,claimedSites,decide);
+      if(offline&&!w.load&&w.site===undefined)offline.idle.set(w,offline.now+offlineIdleWait);
+    }
   }
   if(economy)processPlants(s,economy,emit);
   if(economy&&s.outposts.length)settlementTick(s,economy,emit);

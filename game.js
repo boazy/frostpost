@@ -1,23 +1,16 @@
 const $=selector=>document.querySelector(selector);
 const canvas=$('canvas'),ctx=canvas.getContext('2d'),modal=$('dialog'),goal=$('#goal');
-const saveKey='frostpost-frontier';
-let persistent=true;
+let book=null,saveError='',catchingUp=false,suspended=false,started=false;
 function restore(){
+  if(benchmarkTime)return saveRecord('Benchmark',benchmarkCamp(benchmarkTime));
   try{
-    const saved=localStorage.getItem(saveKey);
-    if(saved)return populate(JSON.parse(saved));
-    const old=JSON.parse(localStorage.getItem('frostpost-v1'));
-    if(old){
-      const s=newCamp();
-      s.built=old.built;s.cash=old.cash;s.sold=old.sold;s.bag=old.bag;
-      for(const w of old.workers){if(w.load)s.bag[w.k]+=w.load;s.workers.push({...yard,k:w.k,work:0,load:0})}
-      for(const n of nodes)if(n.zone<s.built)s.timers[n.slot]=-1;
-      s.bag.forEach((v,k)=>{if(v)s.counters[marketLane[k]].k=k});
-      delete s.plants;delete s.village;
-      return populate(s);
-    }
-  }catch{persistent=false}
-  return newCamp();
+    book=new SaveBook(localStorage);
+    return book.open();
+  }catch{
+    // Never autosave a fresh camp over an unreadable one.
+    book=null;saveError='Could not open local saves. Export your progress before leaving.';
+    return saveRecord('Temporary camp',newCamp());
+  }
 }
 const effects=[];
 function emit(from,to,k,count,text,cue){
@@ -27,16 +20,29 @@ function emit(from,to,k,count,text,cue){
   else if(to&&count)sound.play('stack',from);
   if(from.slot!==undefined&&to===hero)sound.play('stack');
 }
-let state=benchmarkTime?benchmarkCamp(benchmarkTime):restore(),hero=state.hero;
+let session=restore(),state=session.state,hero=state.hero;
 let clock=simulationClock(state.timing);
-function save(){
-  if(!persistent||benchmarkTime)return;
-  const start=meter?performance.now():0;
+function snapshot(){
   state.timing=simulationTime(clock);
-  try{localStorage.setItem(saveKey,JSON.stringify(state))}catch{persistent=false}
-  meter?.time('save',start);
+  return saveRecord(session.name,state);
 }
-setInterval(save,3000);addEventListener('pagehide',save);
+function save(){
+  if(!book||catchingUp||suspended||!started)return false;
+  return storeSession(snapshot());
+}
+function storeSession(record){
+  const start=meter?performance.now():0;
+  try{
+    book.save(record);
+    session=record;
+    saveError='';
+    return true;
+  }catch(error){
+    saveError=saveMessage(error);
+    return false;
+  }finally{meter?.time('save',start)}
+}
+setInterval(()=>{if(!modal.open||expedition)save()},3000);
 let W,H,baseScale,scale,cx=0,cy=0,ratio;
 const iso=Math.sqrt(3)/2;
 function project(p){
@@ -153,7 +159,7 @@ function pick(x,y){
   return point;
 }
 addEventListener('keydown',e=>{
-  if(modal.open)return;
+  if(modal.open||catchingUp)return;
   if(expedition?.journey){
     if(['Escape','Space','Enter'].includes(e.code)&&!e.repeat){e.preventDefault();expedition.skip()}
     return;
@@ -320,6 +326,12 @@ $('#close').onclick=()=>modal.close();
 $('#settings').onclick=()=>{
   dialog('Settings','Changes are saved on this device.');
   const list=$('#list');
+  if(!benchmarkTime){
+    const saves=inNode('button','art-action',`<span class="action-art">${gameArt('pack')}</span><span class="action-copy">Saves<small></small></span>`);
+    saves.querySelector('small').textContent=`${session.name} · Switch, export or import`;
+    saves.onclick=()=>savesMenu();
+    list.append(saves);
+  }
   for(const [key,title,detail] of [
     ['wildlife','Wildlife threats','Wolf packs and bear attacks. Hunting stays available.'],
     ['weather','Bad weather','Town storms and mountain pass blizzards.']
@@ -355,7 +367,7 @@ function soundControls(list){
 }
 function restartMenu(){
   if(benchmarkTime){location.reload();return}
-  dialog('Restart game?','This replaces your saved camp in this browser. All buildings, workers, upgrades, money and supplies will be lost. This cannot be undone.',gameArt('restart'));
+  dialog('Restart game?','Start over in the current slot. Your camp will replace its previous backup. Other slots are unchanged.',gameArt('restart'));
   const cancel=document.createElement('button');
   cancel.textContent='Keep playing';
   cancel.onclick=()=>modal.close();
@@ -364,15 +376,10 @@ function restartMenu(){
   restart.textContent='Restart from scratch';
   restart.className='danger';
   restart.onclick=()=>{
-    const settings=state.settings;
-    state=newCamp();state.settings=settings;hero=state.hero;clock=simulationClock();
-    selected=focusPoint=null;hold=0;armed=false;refreshTiles();
-    effects.length=0;resetTrails();
-    elapsed=nextHud=0;
-    wallLevel=-1;
-    camera.reset();
-    save();
-    modal.close();
+    if(!save())return saveFailure();
+    const fresh=newCamp();
+    fresh.settings=state.settings;
+    replaceCamp(book.slot,saveRecord(session.name,fresh),book.current);
   };
   $('#list').append(restart);
 }
@@ -684,7 +691,7 @@ function hud(){
   const reserved=b&&stock(state,b.k)&&!forSale(state,b.k);
   const nearby=matchMedia('(pointer:fine)').matches&&nearbyBuilding();
   let tip='';
-  if(!persistent)tip='Saving unavailable';
+  if(saveError)tip='Saving unavailable · Settings → Saves';
   else if(standing&&armed){
     const frozen=fuelSites.includes(standing.site)&&!warm(state,standing.site);
     tip=`${standing.title} · ${frozen?'Heat this plot first':affordable(state,standing)?'Stay to buy':'Not enough resources'}`;
@@ -700,7 +707,20 @@ function hud(){
   if(tip!==ui.tipKey){ui.tipKey=tip;display(ui.tip,tip.replace(/\0(\d+)\0/g,(_,k)=>icon(+k)))}
 }
 let previous=null,nextHud=0;
-document.addEventListener('visibilitychange',()=>{previous=null;meter?.pause()});
+function suspendPlay(){
+  if(!started||suspended)return;
+  previous=null;meter?.pause();release();
+  save();
+  suspended=true;
+}
+function resumePlay(){
+  if(!suspended||document.hidden)return;
+  suspended=false;
+  if(!catchingUp)resumeCamp(!hud.ui&&!expedition);
+}
+document.addEventListener('visibilitychange',()=>document.hidden?suspendPlay():resumePlay());
+addEventListener('pagehide',suspendPlay);
+addEventListener('pageshow',resumePlay);
 function simulate(dt){
   if(expedition){
     tick(state,dt,ignoreTownEffect,null,clock,true);
@@ -719,7 +739,7 @@ function simulate(dt){
 }
 function ignoreTownEffect(){}
 function frame(now){
-  const active=(!modal.open||expedition)&&!document.hidden;
+  const active=!catchingUp&&(!modal.open||expedition)&&!document.hidden;
   const playTime=previous===null?0:(now-previous)/1000;
   previous=active?now:null;
   if(active){
@@ -740,7 +760,9 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 addEventListener('DOMContentLoaded',()=>{
-  createIcons();refreshTiles();
-  if(state.visiting)arriveAt(state.visiting);
+  createIcons();started=true;
+  suspended=document.hidden;
+  if(suspended)refreshTiles();
+  else resumeCamp(true);
   requestAnimationFrame(frame);
 });

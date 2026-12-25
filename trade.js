@@ -304,9 +304,22 @@ function reinforceWagons(s){
 }
 
 // ---------------------------------------------------------------- economy step
-function traderTick(s,dt){
+function fillContracts(s,dt,offline){
+  const t=s.trade;
+  for(let i=t.active.length-1;i>=0;i--){
+    const c=t.active[i];
+    if(c.auto){
+      c.flow=Math.min(c.flow+wholesaleRate*dt,5);
+      const units=Math.floor(c.flow);
+      if(units){c.flow-=units;if(deliverContract(s,c,units)&&c.done>=c.n)continue}
+    }
+    if(!offline&&(c.left-=dt)<=0)failContract(s,c,'expired');
+  }
+}
+function traderTick(s,dt,offline=false){
   const t=s.trade;
   if(!t||!tradeUnlocked(s))return;
+  if(offline)return fillContracts(s,dt,true);
   const v=t.visit;
   if(v){
     v.t-=dt;
@@ -318,15 +331,7 @@ function traderTick(s,dt){
     if(t.visit)traderPlace(s,v);
   }else if((t.wait-=dt)<=0)startVisit(s,traderNext(s));
   if((t.boardIn-=dt)<=0)refreshBoard(s);
-  for(let i=t.active.length-1;i>=0;i--){
-    const c=t.active[i];
-    if(c.auto){
-      c.flow=Math.min(c.flow+wholesaleRate*dt,5);
-      const units=Math.floor(c.flow);
-      if(units){c.flow-=units;if(deliverContract(s,c,units)&&c.done>=c.n)continue}
-    }
-    if((c.left-=dt)<=0)failContract(s,c,'expired');
-  }
+  fillContracts(s,dt,false);
   // Standing controls new offers, never cargo or deposits already entrusted to us.
   const c=t.caravan;
   if(!c){if(tradeTier(s)>=caravanTier&&(t.caravanIn-=dt)<=0)refreshCaravans(s)}

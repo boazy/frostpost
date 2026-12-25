@@ -1,0 +1,29 @@
+dialog:has(.save-list,.save-card){width:min(480px,96vw);max-height:92dvh;padding:15px}
+dialog:has(.save-list,.save-card) h2{margin:4px 0 8px}
+#list:has(.save-list,.save-card)>p{font-size:13px;color:#445b6b;line-height:1.45;margin:0 0 12px}
+.save-list{clear:both;display:grid;gap:10px}
+.save-card{display:grid;gap:6px;min-width:0;border:1.5px solid #90abba;border-radius:12px;background:#fffdf6;padding:10px 12px;box-shadow:0 2px #7591a2}
+.save-card.playing{border-color:#438067;background:#e2f4ea;box-shadow:0 2px #438067}
+.save-card summary{cursor:pointer;color:#205c7c;font-size:13px;line-height:36px}
+#list .save-card details small{margin-top:6px}
+#list>.save-card{margin:10px 0;clear:both}
+.save-head,.save-stats,.save-totals,.save-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.save-head{flex-wrap:nowrap;gap:11px}
+.save-head strong{font-size:17px;overflow-wrap:anywhere}
+.save-head img{width:52px;height:44px;object-fit:contain;transform:scale(1.4)}
+#list .save-card small{margin:0;font-size:12px;color:#496275;font-weight:550}
+.save-stats b{font-size:12px;font-weight:650;display:flex;align-items:center;gap:3px}
+.save-stats img{object-fit:contain;width:26px;height:22px}
+#list .save-btn{width:auto;margin:3px 0;padding:7px 10px;min-height:42px;border:1.5px solid #5e7b8d;box-shadow:0 2px #5e7b8d;background:#e2eff6;text-align:center;font-size:13px}
+#list>.save-btn{width:100%}
+#list .save-actions .save-btn{flex:auto}
+#list .save-btn.primary{background:#ffcf5a;border-color:#293b4a;box-shadow:0 2px #293b4a}
+#list .save-error{font-size:13px;color:#913818;margin:6px 0;overflow-wrap:anywhere}
+.save-name{clear:both;display:grid;gap:9px;margin:10px 0}
+.save-name input{min-width:0;width:100%;font:inherit;font-size:16px;background:white;border:2px solid #7591a2;border-radius:10px;padding:12px;user-select:text;-webkit-user-select:text}
+.save-totals strong{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;min-width:max-content;padding:10px;border-radius:12px;color:#21485f;background:#dcecf4}
+.save-totals strong:first-child{background:#ffe6a1;color:#634110}
+.save-totals img{width:38px;height:33px;object-fit:contain}
+.save-busy{width:fit-content}
+.save-busy progress{display:block;width:100%;margin-top:10px;accent-color:#287657}
+@media(max-width:420px){#list .save-actions .save-btn{padding-inline:6px;font-size:12px}.save-card{padding:9px}.save-head img{width:43px}}
