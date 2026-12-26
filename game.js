@@ -332,6 +332,7 @@ $('#settings').onclick=()=>{
     saves.onclick=()=>savesMenu();
     list.append(saves);
   }
+  installControl(list);
   for(const [key,title,detail] of [
     ['wildlife','Wildlife threats','Wolf packs and bear attacks. Hunting stays available.'],
     ['weather','Bad weather','Town storms and mountain pass blizzards.']
@@ -501,6 +502,7 @@ $('#hazard').onclick=()=>state.threats.event?defenseMenu():furnaceMenu();
 $('#town').onclick=()=>buildingMenu();
 $('#travel').onclick=()=>settlementMenu();
 $('#wilderness').onclick=()=>wildMenu();
+$('#journal').onclick=()=>economyMenu();
 $('#market').onclick=()=>{
   dialog('Market','Reputation stays with the booth. Higher reputation attracts larger orders.');
   const list=$('#list');
@@ -647,10 +649,11 @@ function hud(){
   const ui=hud.ui??=(()=>{
     const art={money:gameArt('gold'),reserves:gameArt('lock'),settings:gameArt('settings'),goal:gameArt('map'),
       market:gameArt('market'),town:siteArt(cabins[0]),travel:gameArt('map'),wilderness:gameArt('pine'),
+      journal:gameArt('journal'),
       pack:gameArt('pack'),axe:gameArt('axe')};
     for(const id in art)$('#'+id).insertAdjacentHTML('afterbegin',`<span class="hud-art">${art[id]}</span>`);
     climate.querySelector('.hud-fuel').insertAdjacentHTML('afterbegin',gameArt('flame'));
-    return {alert:$('#hazard'),market:$('#market .hud-badge'),town:$('#town .hud-badge'),day:$('#climate .hud-day'),clock:$('#climate .hud-clock'),fuel:$('#climate .hud-fuel>span'),
+    return {alert:$('#hazard'),journal:$('#journal .hud-badge'),market:$('#market .hud-badge'),town:$('#town .hud-badge'),day:$('#climate .hud-day'),clock:$('#climate .hud-clock'),fuel:$('#climate .hud-fuel>span'),
       hint:$('#goal .hud-hint'),goal:$('#goal .hud-goal'),reserves:$('#reserves .hud-badge'),money:$('#money .hud-value'),
       axe:$('#axe .hud-badge'),items:$('#pack .hud-items'),tip:$('#tip'),packKey:null,tipKey:null,
       toolTier:state.axe,packTier:state.backpack,housing:state.village.homes[0]};
@@ -665,6 +668,7 @@ function hud(){
     ui.housing=state.village.homes[0];$('#town .hud-art').innerHTML=siteArt(cabins[0]);
   }
   display(ui.town,`${population(state)}/${beds(state)}`);
+  ui.journal.hidden=!(achievementNotice(state)||seasonNotice(state));
   const notice=tradeNotice(state);
   if(notice!==ui.notice){
     ui.notice=notice;ui.market.hidden=!notice;

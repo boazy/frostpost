@@ -110,7 +110,7 @@ function mineResource(s,k){
   const work=remoteWorks[k],post=work.site.post(s);
   if(s.visiting!==work.site||!post||work.mine===null)return 0;
   const n=Math.min(2,packCap(s)-post.pack[k]);
-  post.pack[k]+=n;return n;
+  post.pack[k]+=n;economyHarvest(s,k,n);return n;
 }
 function hireDispatcher(s,site){
   const post=site.post(s);
@@ -176,8 +176,10 @@ function settlementTick(s,dt,emit){
       post.progress[k]+=dt;
       if(post.progress[k]<seconds)continue;
       post.progress[k]-=seconds;
-      if(input===undefined)post.stock[k]=Math.min(localCapacity,post.stock[k]+2);
-      else{post.stock[input]-=2;post.stock[k]++}
+      if(input===undefined){
+        const dug=Math.min(localCapacity,post.stock[k]+2)-post.stock[k];
+        post.stock[k]+=dug;economyHarvest(s,k,dug);
+      }else{post.stock[input]-=2;post.stock[k]++;economyUse(s,input,2);economyProduce(s,k,1)}
     }
     if(post.localTrade){
       post.tradeTime+=dt;

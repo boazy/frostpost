@@ -25,6 +25,7 @@ function offlineProgress(s,seconds,onProgress){
       townStep(s,dt,emit,null,true,offline);
       offlineCountRemote(s,report);
       customers(s,dt,emit,true,null);
+      journalTick(s,dt,true);
       done+=dt;
       if(done>=check-1e-9||done>=credit-1e-9){
         offlineObserve(s,report,notes);
@@ -33,6 +34,7 @@ function offlineProgress(s,seconds,onProgress){
       }
     }
   }finally{offlineResume(s,paused)}
+  if(credit)achievementTick(s);
   report.cash=s.cash-cash;report.sold=s.sold-sold;
   report.stops=offlineStops(s,seconds,credit,paused,notes);
   return report;

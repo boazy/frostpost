@@ -222,5 +222,6 @@ function welcomeBack(report,away){
     }
     root.append(list);
   }
+  if(!expedition)saveButton(root,'Review economy',()=>economyMenu());
   saveButton(root,'Continue',()=>modal.close(),true);
 }

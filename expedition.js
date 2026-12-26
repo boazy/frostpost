@@ -192,25 +192,27 @@ function cutTrailPlank(s,camp){
   if(d.stock[3]>=cacheSpace||!payTrail(s,camp,[[0,2]]))return false;
   d.stock[3]++;return true;
 }
-function gatherTrail(camp,d,wood){
+function gatherTrail(s,camp,d,wood){
   const k=wood?0:camp.food;
   if(d.stock[k]>=cacheSpace||wood&&!d.trees||k===1&&!d.bears)return false;
   if(wood)d.trees--;
   if(k===1)d.bears--;
-  d.stock[k]=Math.min(cacheSpace,d.stock[k]+(wood?3:k===1?4:2));return true;
+  const n=Math.min(cacheSpace-d.stock[k],wood?3:k===1?4:2);
+  d.stock[k]+=n;economyHarvest(s,k,n);return true;
 }
 const branchGroves=[{x:-230,y:-166,resource:0},{x:-178,y:112,resource:1}];
 function gatherBranch(s,site,point){
   const post=site.post(s),wood=point.resource===0,field=wood?'trees':'bears';
   if(s.visiting!==site||!post?.[field]||post.stock[point.resource]>=cacheSpace)return false;
   post[field]--;
-  post.stock[point.resource]=Math.min(cacheSpace,post.stock[point.resource]+(wood?3:4));
+  const n=Math.min(cacheSpace-post.stock[point.resource],wood?3:4);
+  post.stock[point.resource]+=n;economyHarvest(s,point.resource,n);
   return true;
 }
 function trailWork(s,camp,kind){
   if(s.visiting!==camp||!canVisitTrail(s,camp))return false;
   const d=camp.data(s),t=trailProgress(s,camp.site);
-  if(kind==='wood'||kind==='food')return gatherTrail(camp,d,kind==='wood');
+  if(kind==='wood'||kind==='food')return gatherTrail(s,camp,d,kind==='wood');
   const job=surveyJob(s,camp),goal=t.replay?2:camp.work;
   if(kind!=='work'||!job?.fork||job.fork.left||job.work>=goal)return false;
   job.work++;t.condition=Math.max(0,t.condition-(camp.biome==='pass'?5:3));
@@ -269,7 +271,7 @@ function trailEconomy(s,dt){
       const period=d.rail?5:12;
       if(d.clock<period)continue;
       d.clock-=period;
-      if(d.lodge){gatherTrail(camp,d,true);gatherTrail(camp,d,false)}
+      if(d.lodge){gatherTrail(s,camp,d,true);gatherTrail(s,camp,d,false)}
       if(!d.kennel&&!d.rail)continue;
       const next=t.camps[i+1]??site.post?.(s);
       if(!next)continue;

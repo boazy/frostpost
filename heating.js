@@ -58,10 +58,11 @@ function ignite(s){
   const h=s.heat;
   if(h.seconds>0)return;
   for(const f of localFuels)if(h.local[f.k]){
-    h.local[f.k]--;h.burning=goods[f.k];h.seconds+=f.seconds;return;
+    h.local[f.k]--;h.burning=goods[f.k];h.seconds+=f.seconds;economyUse(s,f.k,1);return;
   }
+  // Bought coal was paid for in cash and never entered the depot.
   if(h.coal){h.coal--;h.burning='Coal';h.seconds+=coalSeconds}
-  else if(h.logs){h.logs--;h.burning=h.level?'Charcoal':'Wood';h.seconds+=logSeconds(s)}
+  else if(h.logs){h.logs--;h.burning=h.level?'Charcoal':'Wood';h.seconds+=logSeconds(s);economyUse(s,0,1)}
   else {h.seconds=0;h.burning=null}
 }
 function fuelSpace(s){

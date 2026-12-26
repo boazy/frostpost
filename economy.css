@@ -1,0 +1,72 @@
+.econ{display:grid;gap:10px;color:#203749}
+.econ h3{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin:0 0 8px;font-size:15px}
+#list .econ h3 small{margin:0;color:#56707f;font-weight:550}
+.econ h3 b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#ab4228;color:white;font-size:12px}
+.econ-card{min-width:0;padding:10px 12px;background:#fffdf6;border:1px solid #9db4c3;border-radius:12px;box-shadow:0 2px #7f98a8}
+#list .econ-clear{display:block;margin:0;color:#486074}
+
+.econ-totals{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:6px}
+.econ-tile{display:grid;align-content:center;justify-items:center;min-width:0;padding:8px 6px;border-radius:12px;background:#dcecf4;color:#21485f;text-align:center}
+.econ-tile strong{font-size:17px;overflow-wrap:anywhere}
+#list .econ-tile small{margin:0;font-size:11px;color:inherit}
+#list .econ-tile strong small{display:inline;font-size:12px;margin-left:1px}
+.econ-now{grid-template-columns:auto auto;justify-content:center;column-gap:8px;background:#ffe6a1;color:#634110}
+.econ-now img{grid-row:span 2;width:36px;height:32px;object-fit:contain}
+.econ-now strong{font-size:19px}
+
+.econ-issue{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #dbe5ea}
+.econ-issue:first-of-type{border-top:0;padding-top:0}
+.econ-issue>div{flex:1;min-width:0}
+.econ-issue strong{display:block;font-size:14px;line-height:1.3}
+#list .econ-issue small{display:block;margin:2px 0 0;color:#486074}
+.econ-issue.easing strong{color:#56707f}
+.econ-tag{display:inline-block;margin:0 4px 3px 0;padding:1px 7px;border-radius:9px;background:#f6dcc8;color:#7d3a1c;font-size:11px;font-weight:700}
+.econ-tag.easing{background:#e2edf2;color:#4c6676}
+#list .econ-go{flex:none;width:auto;min-height:40px;margin:0;padding:6px 10px;font-size:13px;text-align:center;background:#e2eff6;border:1.5px solid #5e7b8d;box-shadow:0 2px #5e7b8d}
+
+.econ-chart{position:relative}
+.econ-range{display:flex;gap:4px;position:absolute;top:8px;right:10px}
+#list .econ-range button{width:auto;min-height:32px;margin:0;padding:3px 9px;font-size:12px;text-align:center;background:#eef4f7;border:1.5px solid #8aa3b3;box-shadow:none;color:#476278}
+#list .econ-range button[aria-pressed=true]{background:#ffcf5a;border-color:#293b4a;box-shadow:0 2px #293b4a;color:#203749}
+.econ-chart h3{padding-right:146px}
+.econ-chart figure>.econ-clear{padding-top:10px}
+.econ figure{margin:0}
+.econ-max{display:block;font-size:11px;font-weight:650;color:#56707f}
+.econ svg{display:block;width:100%;height:110px;margin-top:3px}
+.econ svg line{stroke:#9db4c3;stroke-width:2;vector-effect:non-scaling-stroke}
+.econ svg rect{fill:#e2a33a}
+.econ svg rect.away{fill:#5f9cc2}
+.econ svg rect.empty{fill:#d7e3e9}
+.econ figcaption{display:flex;justify-content:space-between;gap:8px;margin-top:3px;font-size:11px;font-weight:600;color:#56707f}
+.econ-key{display:flex;align-items:center;gap:4px}
+.econ-key i{width:10px;height:10px;border-radius:2px;background:#5f9cc2}
+
+.econ-goods table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.econ-goods th,.econ-goods td{padding:4px 3px;border-top:1px solid #e3ebef;text-align:right;white-space:nowrap}
+.econ-goods thead th{border:0;font-size:11px;font-weight:700;color:#56707f}
+.econ-goods thead th:first-child,.econ-goods tbody th{text-align:left}
+.econ-goods tbody th{font-weight:650;white-space:normal;line-height:1.2}
+.econ-good{display:flex;align-items:center;gap:5px}
+.econ-goods tbody img{flex:none;width:24px;height:21px;object-fit:contain}
+.econ-goods td.made{color:#23704f}
+.econ-goods td.used{color:#8a5a12}
+.econ-goods td.sold{color:#205c7c}
+.econ-goods td.held.full{color:#ab4228;font-weight:700}
+.econ-goods .up::before,.econ-goods .down::before{margin-right:3px;font-size:9px}
+.econ-goods .up::before{content:'▲';color:#23704f}
+.econ-goods .down::before{content:'▼';color:#ab4228}
+
+@media(max-width:560px){
+  .econ-totals{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .econ-now{grid-column:1/-1}
+  .econ-card{padding:9px}
+  .econ-range{position:static;margin-bottom:6px}
+  .econ-chart h3{padding-right:0}
+  .econ-goods table{font-size:12px}
+  .econ-goods th,.econ-goods td{padding:4px 2px}
+  .econ-goods tbody img{width:20px;height:18px}
+  .econ-issue{flex-wrap:wrap}
+  #list .econ-go{margin-left:auto}
+}
+.econ-more summary{cursor:pointer;padding:8px 0 2px;color:#205c7c;font-size:13px;font-weight:650;border-top:1px solid #dbe5ea}
+.econ-more .econ-issue:first-of-type{border-top:1px solid #dbe5ea;padding-top:8px}

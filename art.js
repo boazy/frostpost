@@ -782,6 +782,44 @@ function drawSnowAndStick(){
     }
     c.stroke();c.restore();
   }
-  for(let i=0;i<60;i++)oval((i*137+Math.sin(elapsed+i)*14)%W,(i*313+elapsed*(14+i%23))%H,1+i%2,1+i%2,'#ffffffad');
+  const sky=expedition?null:currentSky(state);
+  if(sky)drawSeasonSky(sky);
+  const flakes=sky?skyFlakes[sky.snow]:60;
+  for(let i=0;i<flakes;i++)oval((i*137+Math.sin(elapsed+i)*14)%W,(i*313+elapsed*(14+i%23))%H,1+i%2,1+i%2,'#ffffffad');
   if(pointer){const {x,y,dx,dy}=pointer,d=Math.max(1,Math.hypot(dx,dy)/36);oval(x,y,49,49,'#24405a44',snow);oval(x+dx/d,y+dy/d,18,18,'#ffcb4e',ink)}
+}
+// Screen-space seasonal light: fog, midnight sun, aurora ribbons after dusk
+// and diamond-dust glints. Plain fills only, nothing allocated per frame.
+const skyFlakes=[16,60,95];
+function drawSeasonSky(sky){
+  c.save();
+  if(sky.fog){c.fillStyle='#eef6f83d';c.fillRect(0,0,W,H)}
+  if(sky.sun){c.fillStyle='#ffd36a14';c.fillRect(0,0,W,H)}
+  if(sky.thaw){c.fillStyle='#bfe6f01a';c.fillRect(0,0,W,H)}
+  const dark=1-daylight(state);
+  if(sky.aurora&&dark>.05){
+    c.lineCap='round';
+    for(let band=0;band<3;band++){
+      c.globalAlpha=dark*(.2-band*.04);
+      c.strokeStyle=band===1?'#b08cf0':'#7af0c0';c.lineWidth=26-band*7;
+      c.beginPath();
+      for(let x=-40;x<=W+40;x+=40){
+        const y=H*(.1+band*.05)+Math.sin(x*.006+elapsed*.35+band*1.7)*H*.04;
+        if(x<0)c.moveTo(x,y);else c.lineTo(x,y);
+      }
+      c.stroke();
+    }
+    c.globalAlpha=1;
+  }
+  if(sky.glint){
+    c.strokeStyle='#ffffffd0';c.lineWidth=1.2;c.beginPath();
+    for(let i=0;i<24;i++){
+      const twinkle=Math.sin(elapsed*3+i*2.3);
+      if(twinkle<.4)continue;
+      const x=(i*211+elapsed*9)%W,y=(i*367)%H,r=2+twinkle*2;
+      c.moveTo(x-r,y);c.lineTo(x+r,y);c.moveTo(x,y-r);c.lineTo(x,y+r);
+    }
+    c.stroke();
+  }
+  c.restore();
 }

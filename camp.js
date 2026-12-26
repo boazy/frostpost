@@ -261,6 +261,9 @@ function populate(s){
   }
   initGeography(s);
   initSurvival(s);
+  initEconomy(s);
+  initSeasons(s);
+  initAchievements(s);
   return s;
 }
 // Distant patrols are a function of game time, never of camera visits. Blend
@@ -625,6 +628,7 @@ function forSale(s,k){
   return Math.min(free,Math.max(0,held-reserve));
 }
 function spend(s,k,n){
+  economyUse(s,k,n);
   if(s.reserves[k]!==null)s.reserves[k]=Math.max(0,s.reserves[k]-n);
   const take=Math.min(n,s.bag[k]);s.bag[k]-=take;n-=take;
   const stored=Math.min(n,s.warehouse[k]);s.warehouse[k]-=stored;n-=stored;
@@ -790,8 +794,10 @@ function gather(s,n,a,emit){
     }
   }
   discover(s,k,emit);
+  economyHarvest(s,k,count);
   if(k===1){
     const hides=count/harvestSize[1]*4;
+    economyHarvest(s,10,hides);
     s.hides=true;discover(s,10,emit);
     if(a===s.hero)packLoot(s,n,10,hides,emit);
     else {a.extra??=inventory();a.extra[10]+=hides;emit(n,a,10,hides)}
@@ -820,6 +826,7 @@ function processPlants(s,dt,emit){
     if(p.progress>=plantTime(p)){
       p.progress-=plantTime(p);p.input-=2;p.output++;
       const k=plots[i].output;
+      economyUse(s,plots[i].input,2);economyProduce(s,k,1);
       emit(plots[i],null,k,0,`+1 ${goods[k]}`);
     }
   }
@@ -1036,6 +1043,7 @@ function customers(s,dt,emit,storing,clock){
 function recordSale(s,k,units,payment){
   const lane=marketLane[k];
   s.sold+=units;s.sales[k]+=units;s.cash+=payment;
+  economySale(s,k,units,payment);
   if(lane===undefined)return;
   const after=boothReputation(s,lane),before=after-units*reputationPoints[k];
   const unlocked=largestOrder(after);
@@ -1103,12 +1111,14 @@ function rememberTown(clock,s){
 const claimedSites=new Set();
 function tick(s,dt,emit,preferred,clock,away=!!s.visiting){
   const townDt=!clock?dt:clock.step%2===0?Math.max(2*playerStep,dt):0;
+  let economy=0;
   if(townDt){
     if(clock)rememberTown(clock,s);
-    townStep(s,townDt,emit,clock,away);
+    economy=townStep(s,townDt,emit,clock,away);
   }
   if(!away)playerActions(s,dt,emit,preferred);
   if(townDt)customers(s,townDt,emit,away||preferred===depot,clock);
+  if(economy)journalTick(s,economy,false);
 }
 function townStep(s,dt,emit,clock,away,offline=null){
   const decide=!clock||clock.step%12===2;
@@ -1146,6 +1156,13 @@ function townStep(s,dt,emit,clock,away,offline=null){
   const dispatchStart=meter?performance.now():0;
   freight(s,dt,emit,clock,decide);
   meter?.time('freight',dispatchStart);
+  return economy;
+}
+function journalTick(s,dt,offline){
+  // Include the final customer sale before closing a bucket or pausing a festival.
+  economyTick(s,dt,offline);
+  seasonTick(s,dt,offline);
+  if(!offline)achievementTick(s);
 }
 function playerActions(s,dt,emit,preferred){
   const station=plots.findIndex((site,i)=>s.plants[i]&&distance(s.hero,locationOf(s,site))<42);

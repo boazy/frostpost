@@ -67,6 +67,7 @@ function donateFood(s){
     const pack=Math.min(count,s.bag[k]);
     s.bag[k]-=pack;s.warehouse[k]-=count-pack;
     s.village.food+=count;needed-=count;
+    economyUse(s,k,count);
     if(!needed)break;
   }
 }

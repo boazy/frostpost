@@ -4,6 +4,28 @@ const winterFronts=[
   {name:'Snowstorm',duration:30,extraFuel:.25,slowdown:.1},
   {name:'Blizzard',duration:40,extraFuel:.5,slowdown:.25}
 ];
+// Seasonal skies are gentle and never hazards: they turn only during play
+// (seasons.js), fade during a storm and two of them help the town.
+const skies=[
+  {name:'Clear frost',snow:1},
+  {name:'Light snow',snow:2},
+  {name:'Diamond dust',snow:1,glint:true},
+  {name:'Meltwater',snow:0,thaw:true,note:'Ponds refill twice as fast'},
+  {name:'Valley fog',snow:0,fog:true},
+  {name:'Long light',snow:0,sun:true,note:'Fires burn a quarter slower'},
+  {name:'Aurora',snow:1,aurora:true}
+];
+const skyTurn=daySeconds/2;
+function currentSky(s){return activeFront(s)?null:skies[s.seasons.sky]}
+function turnSky(s,options){
+  const z=s.seasons;
+  z.sky=options[Math.floor(seasonRandom(z)*options.length)];
+  z.skyLeft=skyTurn;
+}
+function skyTick(s,dt,options){
+  const z=s.seasons;
+  if((z.skyLeft-=dt)<=0)turnSky(s,options);
+}
 function initSurvival(s){
   s.settings??={};
   s.settings.wildlife??=true;
@@ -43,7 +65,7 @@ function winterTick(s,dt,away){
     if(ready<w.severity){clearWeather(s);return}
     w.warning=Math.max(0,w.warning-dt);
     if(!w.warning)w.remaining=winterFronts[w.severity-1].duration;
-  }else if(ready&&((w.wait-=dt)<=0)){
+  }else if(ready&&((w.wait-=dt/seasonStormGap(s))<=0)){
     w.severity=w.storms%2?ready:1;
     w.warning=30;
   }
@@ -65,7 +87,7 @@ function frozenSwitches(s){return s.weather.remaining>0&&s.weather.severity===2&
 function forecast(s){
   const w=s.weather;
   if(!s.settings.weather)return 'Bad weather off';
-  if(!w.severity)return winterReadiness(s)?'Clear skies':'Clear skies until you have a sawmill and iron stove';
+  if(!w.severity)return winterReadiness(s)?skies[s.seasons.sky].name:`${skies[s.seasons.sky].name} · No storms until you have a sawmill and iron stove`;
   const front=winterFronts[w.severity-1];
   const when=w.warning?`in ${Math.ceil(w.warning)}s`:`· ${Math.ceil(w.remaining)}s left`;
   return `${front.name} ${when}`;

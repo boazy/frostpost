@@ -161,7 +161,7 @@ function feedable(s,i){
 }
 function donateCoats(s){
   const n=Math.min(6,12-s.village.coats,surplus(s,11));
-  if(n&&divert(s,11,n))s.village.coats+=n;
+  if(n&&divert(s,11,n)){s.village.coats+=n;economyUse(s,11,n)}
 }
 function divert(s,k,count){
   // Unlike purchases, optional household use must not spend a reserve.
